@@ -32,7 +32,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #cmd-banner.bonus-mode .cmd-role{color:var(--emerald)}
 .cmd-text{font-size:11.5px;font-weight:600;color:#fff;line-height:1.25}
 #ready-strip{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(12,18,36,.95);border:1.5px solid var(--cyan);border-radius:18px;padding:18px 24px;text-align:center;z-index:20;max-width:90vw;box-shadow:0 16px 48px rgba(0,0,0,.65)}
-#ready-strip.hidden,#thumb-pad.hidden,.overlay.hidden,.hidden{display:none!important}
+#ready-strip.hidden,#thumb-pad.hidden,.overlay.hidden,.hidden,#tut-spotlight.hidden,#tut-card.hidden{display:none!important}
 #thumb-pad{position:fixed;left:18px;bottom:76px;width:104px;height:104px;border-radius:50%;background:rgba(16,24,48,.55);border:1.5px solid rgba(56,232,255,.45);z-index:14;touch-action:none;display:flex;align-items:center;justify-content:center}
 #thumb-knob{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,var(--cyan),var(--purple));border:2px solid #fff;box-shadow:0 0 14px rgba(56,232,255,.55);pointer-events:none}
 #guardian-bar{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;background:var(--panel-bg);border:1px solid var(--border);backdrop-filter:blur(8px);padding:6px 10px;border-radius:15px;z-index:12;max-width:96vw}
@@ -46,6 +46,30 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .g-btn.mod1.ready{border-color:var(--gold);box-shadow:0 0 14px rgba(255,207,72,.55)}
 .g-btn.mod2.ready{border-color:var(--crimson);box-shadow:0 0 14px rgba(255,59,107,.55)}
 @keyframes pulseGlow{from{transform:scale(1)}to{transform:scale(1.05)}}
+
+/* Ramz Spotlight Tutorial Overlay */
+#tut-layer{position:fixed;inset:0;z-index:22;pointer-events:none}
+#tut-backdrop{position:fixed;inset:0;background:rgba(4,7,16,.62);pointer-events:auto}
+#tut-spotlight{position:fixed;border:2px solid var(--gold);border-radius:16px;box-shadow:0 0 0 9999px rgba(4,7,16,.62),0 0 28px rgba(255,207,72,.55);pointer-events:none;transition:all .28s ease;z-index:23}
+#tut-card{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(680px,94vw);background:rgba(14,20,42,.97);border:1.5px solid var(--cyan);border-radius:18px;padding:14px 16px;box-shadow:0 16px 48px rgba(0,0,0,.75);z-index:24;pointer-events:auto}
+.tut-head{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+.tut-head img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex-shrink:0}
+.tut-title{font-size:14px;font-weight:900;color:#fff;margin-top:2px}
+.tut-body{font-size:12.5px;line-height:1.45;color:#dbeafe;margin-bottom:10px}
+.tut-why{background:rgba(56,232,255,.08);border-left:3px solid var(--gold);padding:7px 10px;border-radius:8px;font-size:11.5px;color:#fef3c7;margin-bottom:12px}
+.tut-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Game Info Tabs */
+.info-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.info-tab{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:7px 11px;font-size:11.5px;font-weight:800;cursor:pointer}
+.info-tab.active{background:rgba(56,232,255,.15);border-color:var(--cyan);color:#fff}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px}
+.info-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:11px;display:flex;gap:10px;align-items:flex-start}
+.info-sprite{width:46px;height:46px;border-radius:10px;background:rgba(6,8,18,.75);border:1px solid rgba(255,255,255,.12);object-fit:contain;flex-shrink:0;padding:3px}
+.info-name{font-size:13px;font-weight:800;color:#fff}
+.info-tag{font-size:10px;font-weight:800;text-transform:uppercase;color:var(--gold);margin:2px 0 4px}
+.info-desc{font-size:11.5px;color:var(--muted);line-height:1.35}
+
 .overlay{position:fixed;inset:0;background:rgba(6,9,19,.92);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:14px;z-index:25;overflow-y:auto}
 .card{width:100%;max-width:760px;background:#10162b;border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.68);max-height:92vh;overflow-y:auto}
 .death-card{max-width:780px;border-width:2px;animation:deathEntrance .36s cubic-bezier(.18,.9,.32,1) forwards}
@@ -135,6 +159,30 @@ button.danger{background:rgba(255,59,107,.16);color:#ff8aa8;font-weight:700;bord
   </div>
 </div>
 
+<!-- Ramz Spotlight Tutorial Layer (1st Time Auto + Skip Option) -->
+<div id="tut-layer" class="hidden">
+  <div id="tut-backdrop"></div>
+  <div id="tut-spotlight"></div>
+  <div id="tut-card" class="hidden">
+    <div class="tut-head">
+      <img src="assets/ramz000.png" alt="Commander Ramz" />
+      <div>
+        <div class="cmd-role" id="tut-step-tag">COMMANDER RAMZ • FIELD BRIEFING 1 / 5</div>
+        <div class="tut-title" id="tut-title">HULL, RANK &amp; SCORE HUD</div>
+      </div>
+    </div>
+    <div class="tut-body" id="tut-body"></div>
+    <div class="tut-why" id="tut-why"></div>
+    <div class="tut-footer">
+      <button class="secondary" id="btn-tut-skip">⏭️ SKIP TUTORIAL</button>
+      <div style="display:flex;gap:8px;">
+        <button class="secondary" id="btn-tut-prev">← BACK</button>
+        <button class="primary" id="btn-tut-next">NEXT →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="armory-overlay">
   <div class="card">
     <div class="cmd-role">SONEIUM &amp; STARTALE ARMORY BRIEFING</div>
@@ -151,7 +199,13 @@ button.danger{background:rgba(255,59,107,.16);color:#ff8aa8;font-weight:700;bord
 
 <div class="overlay hidden" id="hangar-overlay">
   <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><h1>MISSION HANGAR</h1><button class="secondary" id="btn-open-board">🏆 SCOREBOARD</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <h1>MISSION HANGAR</h1>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button class="secondary" id="btn-open-info">📖 GAME INFO</button>
+        <button class="secondary" id="btn-open-board">🏆 SCOREBOARD</button>
+      </div>
+    </div>
     <p class="sub">Clear <strong>Normal</strong> (4 Sectors / 20 Lvls) to unlock <strong>Hard</strong>, and clear <strong>Hard</strong> to unlock <strong>Death Mode</strong>—or test your limits in <strong>Endless</strong>.</p>
     <div class="mode-grid">
       <button class="mode-btn active" id="mode-normal"><strong>⚔️ Normal (20 Lvls)</strong><small>4 Sectors • 5 Capital Bosses + Bonus Rush + Upgrades.</small></button>
@@ -162,6 +216,26 @@ button.danger{background:rgba(255,59,107,.16);color:#ff8aa8;font-weight:700;bord
     <div class="roster-grid" id="pilot-list"></div>
     <div class="story-box"><div><div class="cmd-role" id="story-pilot-label">GabuP • Struggle Log</div><div class="story-text" id="story-text">Loading pilot log...</div></div><button class="secondary" id="btn-roll-story" style="flex-shrink:0;">🎲 Roll Story</button></div>
     <div class="actions"><button class="secondary" id="btn-load-saved-hangar">📂 LOAD SAVED RUN</button><button class="primary" id="btn-launch">LAUNCH MISSION</button></div>
+  </div>
+</div>
+
+<!-- Dedicated Game Info & Ships Intel Modal -->
+<div class="overlay hidden" id="info-overlay">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div>
+        <div class="cmd-role">STARSQUAD DATABASE &amp; FIELD MANUAL</div>
+        <h1>GAME INFO &amp; SHIPS INTEL</h1>
+      </div>
+      <button class="secondary" id="btn-replay-tutorial">🎯 WATCH RAMZ TUTORIAL</button>
+    </div>
+    <div class="info-tabs">
+      <button class="info-tab active" data-tab="enemies">👾 Bots &amp; Enemies</button>
+      <button class="info-tab" data-tab="bosses">👑 5 Capital Bosses</button>
+      <button class="info-tab" data-tab="systems">⚡ Powers, Modes &amp; Controls</button>
+    </div>
+    <div id="info-content"></div>
+    <div class="actions"><button class="primary" id="btn-close-info">CLOSE INFO</button></div>
   </div>
 </div>
 
@@ -182,6 +256,8 @@ button.danger{background:rgba(255,59,107,.16);color:#ff8aa8;font-weight:700;bord
     <div class="menu-grid">
       <button class="primary" id="btn-resume">▶️ RESUME MISSION</button>
       <button class="secondary" id="btn-pause-ctrl">🕹️ CONTROL: DIRECT</button>
+      <button class="secondary" id="btn-pause-info">📖 GAME INFO</button>
+      <button class="secondary" id="btn-pause-tut">🎯 TUTORIAL</button>
       <button class="secondary" id="btn-save-run">💾 SAVE PROGRESS</button>
       <button class="secondary" id="btn-load-run">📂 LOAD SAVED RUN</button>
       <button class="secondary" id="btn-restart-run">🔄 RESTART RUN</button>
@@ -496,9 +572,11 @@ function updateBossBGM(dt){
   }
 }
 
-const BOARD_KEY="soneium_pilot_board_v3",SAVE_KEY="soneium_saved_run_v2",UNLOCK_KEY="soneium_mode_unlocks_v1";
+const BOARD_KEY="soneium_pilot_board_v3",SAVE_KEY="soneium_saved_run_v2",UNLOCK_KEY="soneium_mode_unlocks_v1",TUT_KEY="soneium_tutorial_done_v1";
 function loadBoard(){try{const r=localStorage.getItem(BOARD_KEY);if(r)return JSON.parse(r)}catch(_){}const o={};PILOTS.forEach(p=>{o[p.id]=0});return o}
 function loadUnlocks(){try{const r=localStorage.getItem(UNLOCK_KEY);if(r)return JSON.parse(r)}catch(_){}return{hard:false,death:false}}
+function isTutorialDone(){try{return localStorage.getItem(TUT_KEY)==="1"}catch(_){return false}}
+function markTutorialDone(){try{localStorage.setItem(TUT_KEY,"1")}catch(_){}}
 let pilotScores=loadBoard(),unlocks=loadUnlocks();
 function saveBoard(){localStorage.setItem(BOARD_KEY,JSON.stringify(pilotScores))}
 function saveUnlocks(){localStorage.setItem(UNLOCK_KEY,JSON.stringify(unlocks))}
@@ -508,12 +586,17 @@ function getPilotRank(s,m){if(m==="death"||unlocks.death)return"Death Sovereign"
 const canvas=document.getElementById("gameCanvas"),ctx=canvas.getContext("2d");
 let width=0,height=0;
 function isMobileView(){return width<650}
-function getEntityScale(){if(width<400)return .58;if(width<650)return .64;if(width<900)return .85;return 1}
+function getEntityScale(){if(width<400)return .62;if(width<650)return .68;if(width<900)return .92;return 1.08}
+function getBossSpriteSize(r){
+  const capW=width*(isMobileView()?.46:.34);
+  const capH=height*(isMobileView()?.28:.36);
+  return Math.max(96,Math.min(r*5.8,capW,capH));
+}
 function getSafePlayBounds(){
   const bar=document.getElementById("guardian-bar"),bh=bar?bar.offsetHeight:58,sc=getEntityScale();
-  const maxY=Math.max(210,height-bh-Math.round(44*sc+16));
-  const minY=isMobileView()?76:92;
-  const mx=Math.max(24,Math.round(34*sc));
+  const maxY=Math.max(210,height-bh-Math.round(48*sc+16));
+  const minY=isMobileView()?80:98;
+  const mx=Math.max(28,Math.round(38*sc));
   return{minX:mx,maxX:Math.max(mx+40,width-mx),minY:Math.min(maxY-45,minY),maxY}
 }
 function clampPlayerToSafeZone(p){
@@ -531,11 +614,13 @@ function resize(){
   canvas.height=Math.floor(height*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
   if(state&&state.player)clampPlayerToSafeZone(state.player);
+  if(tutorialActive)positionTutorialSpotlight();
 }
 window.addEventListener("resize",resize);
 if(window.visualViewport)window.visualViewport.addEventListener("resize",resize);
 
 let selectedPilot=PILOTS[0],selectedMode="normal",briefingIdx=0,gameRunning=false,isPaused=false,readyTimer=0,shakeEnabled=true,boardReturnTarget="hangar",rivalNotified=false;
+let tutorialActive=false,tutorialStepIdx=0,tutorialResumeAfter=true;
 const CONTROL_MODES=["direct","joystick","drag"];
 let controlModeIdx=0,joyPointerId=null,joyVecX=0,joyVecY=0;
 function getControlMode(){return CONTROL_MODES[controlModeIdx]}
@@ -589,6 +674,129 @@ state.nebulas=[
   {x:.78,y:.58,r:.48,vy:.009,color:"rgba(56,232,255,0.08)"},
   {x:.48,y:.92,r:.38,vy:.015,color:"rgba(236,72,153,0.07)"}
 ];
+
+// ==========================================
+// RAMZ SPOTLIGHT TUTORIAL SYSTEM (1ST TIME + SKIP)
+// ==========================================
+const TUTORIAL_STEPS=[
+  {
+    tag:"COMMANDER RAMZ • HUD & HULL",
+    title:"YOUR HULL, RANK & SCORE",
+    body:"Top-left shows your Hull Hearts, Shield, and Pilot Rank; top-center tracks the active Sector/Wave and Best Record; top-right displays Score, Control Mode, and Pause Menu.",
+    why:"Why it matters: Keeping your hull intact and tracking your Best score tells you when you're ready to push into harder sectors.",
+    rect:()=>({left:6,top:6,width:Math.min(width-12,560),height:44})
+  },
+  {
+    tag:"COMMANDER RAMZ • SPAM BOTS & FUD CRUISERS",
+    title:"WHO ARE THESE ENEMY SHIPS?",
+    body:"Red scout drones are Spam Bots (fast swarm pressure), purple gunships are FUD Cruisers (fire plasma shots), and rocky asteroids are Meteoroids.",
+    why:"Why defeat them: Clearing waves advances your stage, charges Guardians, and drops Golden Shards + Soneium/Startale power-ups.",
+    rect:()=>({left:width*.18,top:height*.15,width:width*.64,height:height*.26})
+  },
+  {
+    tag:"COMMANDER RAMZ • CAPITAL BOSSES",
+    title:"GIANT CAPITAL BOSSES (LV 5, 9, 13, 17, 20)",
+    body:"At major milestones, a giant Capital Boss locks onto the sector with multi-shot patterns, shockwaves, or lasers—and enrages below 50% HP.",
+    why:"Why defeat them: Defeating bosses clears campaign sectors, earns Boss Retry Tokens, triggers Bonus Rush, and unlocks Hard & Death modes.",
+    rect:()=>({left:width*.25,top:78,width:width*.5,height:Math.min(220,height*.28)})
+  },
+  {
+    tag:"COMMANDER RAMZ • SHARDS & GUARDIANS",
+    title:"10 GOLDEN SHARDS & GUARDIAN STRIKES",
+    body:"Every 10 Shards activates Missiles, Nova Blast, or Rail Laser for 14s. At 100% Guardian charge, fire Mod 1 [1] (7:3 Ratio Ban Strike) or Mod 2 [2] (Malevolent Server Purge).",
+    why:"Why use them: Timed Shard powers and Guardian ultimates wipe out crowded FUD waves and melt boss armor when pressure spikes.",
+    rect:()=>{const el=document.getElementById("guardian-bar").getBoundingClientRect();return{left:el.left-4,top:el.top-4,width:el.width+8,height:el.height+8}}
+  },
+  {
+    tag:"COMMANDER RAMZ • FLIGHT DECK",
+    title:"DEFEND SONEIUM & STARTALE",
+    body:"Steer smoothly using Direct tail-control, Joystick (🕹️), or WASD/Arrows while keeping your ship clear of enemy fire and shock rings.",
+    why:"Why it matters: Every clean dodge and takedown keeps the Soneium & Startale fleet moving forward.",
+    rect:()=>({left:state.player.x-54,top:state.player.y-54,width:108,height:108})
+  }
+];
+
+function positionTutorialSpotlight(){
+  const step=TUTORIAL_STEPS[tutorialStepIdx]||TUTORIAL_STEPS[0];
+  const r=step.rect();
+  const sp=document.getElementById("tut-spotlight");
+  sp.classList.remove("hidden");
+  sp.style.left=`${Math.max(4,r.left)}px`;
+  sp.style.top=`${Math.max(4,r.top)}px`;
+  sp.style.width=`${Math.max(40,Math.min(width-8,r.width))}px`;
+  sp.style.height=`${Math.max(40,Math.min(height-8,r.height))}px`;
+  document.getElementById("tut-step-tag").textContent=step.tag;
+  document.getElementById("tut-title").textContent=step.title;
+  document.getElementById("tut-body").textContent=step.body;
+  document.getElementById("tut-why").textContent=step.why;
+  document.getElementById("btn-tut-prev").disabled=tutorialStepIdx===0;
+  document.getElementById("btn-tut-next").textContent=tutorialStepIdx===TUTORIAL_STEPS.length-1?"FINISH ✓":"NEXT →";
+}
+
+function startRamzTutorial(resumeCombatAfter=true){
+  tutorialActive=true;tutorialStepIdx=0;tutorialResumeAfter=resumeCombatAfter;
+  document.getElementById("tut-layer").classList.remove("hidden");
+  document.getElementById("tut-card").classList.remove("hidden");
+  if(state.enemies.length===0&&gameRunning){
+    state.enemies.push({type:"bot",x:width*.32,y:height*.22,vx:0,vy:0,r:20,hp:3,maxHp:3,fireTimer:99,tutorialDummy:true});
+    state.enemies.push({type:"fud",x:width*.68,y:height*.24,vx:0,vy:0,r:22,hp:4,maxHp:4,fireTimer:99,tutorialDummy:true});
+  }
+  positionTutorialSpotlight();
+  playPickupSound("shard");
+}
+
+function endRamzTutorial(startCombatIfFirstTime=true){
+  markTutorialDone();
+  tutorialActive=false;
+  document.getElementById("tut-layer").classList.add("hidden");
+  document.getElementById("tut-card").classList.add("hidden");
+  document.getElementById("tut-spotlight").classList.add("hidden");
+  state.enemies=state.enemies.filter(e=>!e.tutorialDummy);
+  if(startCombatIfFirstTime&&tutorialResumeAfter){
+    gameRunning=true;isPaused=false;
+    showBanner("ramz","Ramz • Tutorial Complete","Controls live—good luck on the frontlines!","normal",true);
+  }
+}
+
+document.getElementById("btn-tut-skip").onclick=()=>endRamzTutorial(true);
+document.getElementById("btn-tut-prev").onclick=()=>{if(tutorialStepIdx>0){tutorialStepIdx--;positionTutorialSpotlight();playPickupSound("shard")}};
+document.getElementById("btn-tut-next").onclick=()=>{
+  if(tutorialStepIdx<TUTORIAL_STEPS.length-1){tutorialStepIdx++;positionTutorialSpotlight();playPickupSound("shard")}
+  else endRamzTutorial(true);
+};
+
+// ==========================================
+// GAME INFO & SHIPS DATABASE RENDERER
+// ==========================================
+let activeInfoTab="enemies";
+function renderGameInfo(tab=activeInfoTab){
+  activeInfoTab=tab;
+  document.querySelectorAll(".info-tab").forEach(b=>b.classList.toggle("active",b.getAttribute("data-tab")===tab));
+  const box=document.getElementById("info-content");
+  if(tab==="enemies"){
+    box.innerHTML=`<div class="info-grid">
+      <div class="info-card"><img class="info-sprite" src="assets/enemy_bot.png" alt="Spam Bot" onerror="this.style.display='none'" /><div><div class="info-name">Spam Bot (Scout Drone)</div><div class="info-tag">Wave 1+ • Fast Swarm</div><div class="info-desc">Crimson scout craft that rushes down-lane in groups. Low armor, but dangerous if you let crowds box you in.</div></div></div>
+      <div class="info-card"><img class="info-sprite" src="assets/enemy_fud.png" alt="FUD Cruiser" onerror="this.style.display='none'" /><div><div class="info-name">FUD Cruiser (Gunship)</div><div class="info-tag">Wave 3+ • Plasma Shooter</div><div class="info-desc">Heavy purple cruiser with tougher hull plating that fires aimed plasma bolts downrange.</div></div></div>
+      <div class="info-card"><div class="info-sprite" style="display:flex;align-items:center;justify-content:center;font-size:22px;">☄️</div><div><div class="info-name">Meteoroid (Void Rock)</div><div class="info-tag">Wave 2+ • Armored Debris</div><div class="info-desc">Rotating space rock with higher HP that blocks lanes and rewards Shards &amp; Guardian energy when shattered.</div></div></div>
+      <div class="info-card"><img class="info-sprite" src="assets/player_ship.png" alt="Player Starfighter" onerror="this.style.display='none'" /><div><div class="info-name">StarSquad Starfighter</div><div class="info-tag">Your Ship • Escort Drones</div><div class="info-desc">Your flagship in Soneium/Startale defense. Can unlock twin Wing Drones, higher fire rate/power, and Energy Shields.</div></div></div>
+    </div>`;
+  }else if(tab==="bosses"){
+    const bosses=[
+      {lvl:5,img:"assets/boss1.png",name:"FUD Phantom",tag:"Level 5 • Sector 1 Boss",desc:"Stealthy purple interceptor that blinks sideways and fires twin plasma fans."},
+      {lvl:9,img:"assets/boss2.png",name:"Gas Spike Titan",tag:"Level 9 • Sector 2 Boss",desc:"Magma-core dreadnought launching expanding shock rings and heavy shells."},
+      {lvl:13,img:"assets/boss3.png",name:"Echo Weaver",tag:"Level 13 • Sector 3 Boss",desc:"Spiral-fire carrier that deploys extra scout bots mid-battle."},
+      {lvl:17,img:"assets/boss4.png",name:"Mainnet Warden",tag:"Level 17 • Sector 4 Boss",desc:"Precision rail-sentinel firing vertical laser sweeps and aimed shots."},
+      {lvl:20,img:"assets/boss5.png",name:"Sovereign Core Overlord",tag:"Level 20 • Final Boss",desc:"Multi-core capital warship with wide barrages and 50% HP enrage."}
+    ];
+    box.innerHTML=`<div class="info-grid">${bosses.map(b=>`<div class="info-card"><img class="info-sprite" src="${b.img}" alt="${b.name}" onerror="this.style.display='none'" /><div><div class="info-name">${b.name}</div><div class="info-tag">${b.tag}</div><div class="info-desc">${b.desc}</div></div></div>`).join("")}</div>`;
+  }else{
+    box.innerHTML=`<div class="info-grid">
+      <div class="info-card"><div class="info-sprite" style="display:flex;align-items:center;justify-content:center;font-size:20px;">✨</div><div><div class="info-name">10 Shards &amp; Boss Drops</div><div class="info-tag">Temporary Overpowers</div><div class="info-desc">10 Golden Shards cycle Homing Missiles, Nova Blast, or Rail Laser (14s). Bosses drop Overdrive, Triple Laser, or Shield at 75/50/25% HP.</div></div></div>
+      <div class="info-card"><div class="info-sprite" style="display:flex;align-items:center;justify-content:center;font-size:20px;">🛡️</div><div><div class="info-name">Guardians (Mod 1 &amp; Mod 2)</div><div class="info-tag">100% Charge Ultimates</div><div class="info-desc">Mod 1 [1] calls down high-damage strike beams; Mod 2 [2] purges hostile projectiles and damages enemies across the screen.</div></div></div>
+      <div class="info-card"><div class="info-sprite" style="display:flex;align-items:center;justify-content:center;font-size:20px;">🎮</div><div><div class="info-name">Modes &amp; Controls</div><div class="info-tag">Normal • Hard • Death • Endless</div><div class="info-desc">Clear Normal to unlock Hard, and Hard to unlock Death. Switch between Direct, Joystick, and Drag controls anytime.</div></div></div>
+    </div>`;
+  }
+}
 
 function getNextBurnRate(){return BURN_SCHEDULE[state.breaksUsed]??.40}
 function getBurnAmount(){return Math.floor(state.score*getNextBurnRate())}
@@ -718,7 +926,13 @@ function startReadyCountdown(){
 function beginActiveCombat(){
   ensureAudio();
   if(readyTimer<=0&&gameRunning)return;
-  readyTimer=0;document.getElementById("ready-strip").classList.add("hidden");gameRunning=true;isPaused=false;
+  readyTimer=0;document.getElementById("ready-strip").classList.add("hidden");
+  if(!isTutorialDone()){
+    gameRunning=true;isPaused=false;
+    startRamzTutorial(true);
+    return;
+  }
+  gameRunning=true;isPaused=false;
   playPickupSound("power");
   if(selectedMode==="hard"||selectedMode==="death")triggerCommanderRoastAndHype(`${selectedMode.toUpperCase()} SECTOR 1`);
   else showBanner("ramz","Ramz • Sector 1 Live",`${selectedPilot.name} launched—grab 10 Glowing Shards & boss drops!`,"normal",true);
@@ -770,15 +984,16 @@ function scheduleBossIfNeeded(){
 function spawnBoss(lvl){
   const spec=BOSS_SPECS[lvl]||{name:"SECTOR OVERLORD",spriteKey:"boss5",power:"Radial Barrage"};
   state.bossActive=true;bossBgmStep=0;bossBgmTimer=0;if(shakeEnabled)state.screenShake=8;
-  const dm=selectedMode==="death"?1.45:selectedMode==="hard"?1.22:1,rm={5:46,9:48,13:50,17:52,20:56},mhp=Math.floor((95+lvl*24)*dm);
-  state.enemies.push({type:"boss",bossLevel:lvl,spriteKey:spec.spriteKey||"boss5",name:spec.name,x:width/2,y:-90,targetY:isMobileView()?124:138,vx:(lvl===5?2.4:1.8)*dm*(isMobileView()?.75:1),vy:2.4,r:rm[lvl]||48,hp:mhp,maxHp:mhp,fireTimer:1.25,specialTimer:3,spiralAngle:0,enragedNotified:false,drop75:false,drop50:false,drop25:false});
+  const dm=selectedMode==="death"?1.45:selectedMode==="hard"?1.22:1,rm={5:48,9:50,13:52,17:54,20:58},mhp=Math.floor((95+lvl*24)*dm);
+  const rVal=rm[lvl]||50,szHalf=getBossSpriteSize(rVal)*.5;
+  state.enemies.push({type:"boss",bossLevel:lvl,spriteKey:spec.spriteKey||"boss5",name:spec.name,x:width/2,y:-szHalf-30,targetY:Math.max(isMobileView()?142:168,szHalf+76),vx:(lvl===5?2.4:1.8)*dm*(isMobileView()?.75:1),vy:2.4,r:rVal,hp:mhp,maxHp:mhp,fireTimer:1.25,specialTimer:3,spiralAngle:0,enragedNotified:false,drop75:false,drop50:false,drop25:false});
   showBanner("ramz",`BOSS ENGAGED: ${spec.name}`,`Weapon: ${spec.power}`,"alert",true);
 }
 
 function startBossDeathSequence(en){
   state.bossesDefeated+=1;if(state.breaksUsed+state.retryTokens<MAX_BREAKS)state.retryTokens+=1;
   state.enemyBullets=[];state.bossLasers=[];
-  state.bossDying={x:en.x,y:en.y,bossLevel:en.bossLevel,spriteKey:en.spriteKey,name:en.name,timer:2.2,burstTick:0};
+  state.bossDying={x:en.x,y:en.y,bossLevel:en.bossLevel,spriteKey:en.spriteKey,name:en.name,r:en.r,timer:2.2,burstTick:0};
   if(shakeEnabled)state.screenShake=14;playExplosionSound(true);playVictoryFanfare(false);updateHUD();
   showBanner("ramz","💥 BOSS DOWN (+1 RETRY TOKEN)",`Tokens: ${state.retryTokens} • Detonating & starting Bonus Rush!`,"bonus",true);
 }
@@ -813,6 +1028,7 @@ function updateDeathTokenWarning(reason){
 }
 
 function finishGame(reason="defeat"){
+  endRamzTutorial(false);
   gameRunning=false;isPaused=false;
   const pts=Math.floor(state.score);
   if(pts>(pilotScores[selectedPilot.id]||0)){pilotScores[selectedPilot.id]=pts;saveBoard()}
@@ -847,7 +1063,7 @@ function finishGame(reason="defeat"){
 }
 
 function triggerGuardian(modKey){
-  if(!gameRunning||isPaused||state.playerDyingTimer>0||state.guardianCharge<100)return;
+  if(!gameRunning||isPaused||tutorialActive||state.playerDyingTimer>0||state.guardianCharge<100)return;
   state.guardianCharge=0;const sc=state.upgrades.guardianChargeScale;
   playGuardianSound(modKey);
   if(modKey==="mod1"){
@@ -872,7 +1088,7 @@ function triggerGuardian(modKey){
 }
 
 const keys={};
-window.addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;if(e.key==="1")triggerGuardian("mod1");if(e.key==="2")triggerGuardian("mod2");if(e.key==="Escape"&&gameRunning)togglePauseMenu();if(e.key===" "&&readyTimer>0)beginActiveCombat()});
+window.addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;if(e.key==="1")triggerGuardian("mod1");if(e.key==="2")triggerGuardian("mod2");if(e.key==="Escape"&&gameRunning&&!tutorialActive)togglePauseMenu();if(e.key===" "&&readyTimer>0)beginActiveCombat()});
 window.addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false});
 
 const thumbPad=document.getElementById("thumb-pad"),thumbKnob=document.getElementById("thumb-knob");
@@ -903,7 +1119,7 @@ function setDirectTarget(cx,cy){
 }
 canvas.addEventListener("pointerdown",e=>{
   ensureAudio();
-  if(getControlMode()==="joystick"||activePointerId!==null)return;
+  if(tutorialActive||getControlMode()==="joystick"||activePointerId!==null)return;
   activePointerId=e.pointerId;try{canvas.setPointerCapture(e.pointerId)}catch(_){}
   const pt=clientToCanvas(e.clientX,e.clientY);
   lastPointerX=pt.x;lastPointerY=pt.y;lastMoveStamp=performance.now();
@@ -911,7 +1127,7 @@ canvas.addEventListener("pointerdown",e=>{
   else{state.player.targetX=state.player.x;state.player.targetY=state.player.y}
 });
 canvas.addEventListener("pointermove",e=>{
-  if(getControlMode()==="joystick"||e.pointerId!==activePointerId||!gameRunning||isPaused||state.playerDyingTimer>0)return;
+  if(tutorialActive||getControlMode()==="joystick"||e.pointerId!==activePointerId||!gameRunning||isPaused||state.playerDyingTimer>0)return;
   const now=performance.now();if(now-lastMoveStamp<14)return;lastMoveStamp=now;
   if(getControlMode()==="direct"){setDirectTarget(e.clientX,e.clientY)}
   else{
@@ -927,7 +1143,7 @@ function releasePointer(e){if(e.pointerId!==activePointerId)return;activePointer
 canvas.addEventListener("pointerup",releasePointer);canvas.addEventListener("pointercancel",releasePointer);
 
 function togglePauseMenu(){
-  if(!gameRunning||state.playerDyingTimer>0)return;
+  if(!gameRunning||tutorialActive||state.playerDyingTimer>0)return;
   isPaused=!isPaused;
   document.getElementById("pause-status").textContent=`Pilot: ${selectedPilot.name} • ${selectedMode.toUpperCase()} Wave ${state.wave} • Control: ${getControlMode().toUpperCase()}`;
   document.getElementById("pause-overlay").classList.toggle("hidden",!isPaused);
@@ -947,7 +1163,7 @@ function loadSavedRun(){
     Object.assign(state,{score:d.score||0,wave:d.wave||1,waveKills:d.waveKills||0,waveTarget:d.waveTarget||calcWaveTarget(d.wave||1),bossesDefeated:d.bossesDefeated||0,retryTokens:d.retryTokens||0,breaksUsed:d.breaksUsed||0,shards:d.shards||0,shardCycleIdx:d.shardCycleIdx||0,guardianCharge:d.guardianCharge||0});
     state.player.maxHp=d.maxHp||3;state.player.hp=d.hp||3;state.player.shield=!!d.shield;
     if(d.upgrades)state.upgrades={...state.upgrades,...d.upgrades};
-    updateHUD();["hangar-overlay","pause-overlay","gameover-overlay"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+    updateHUD();["hangar-overlay","pause-overlay","gameover-overlay","info-overlay"].forEach(id=>document.getElementById(id).classList.add("hidden"));
     isPaused=false;gameRunning=true;playPickupSound("power");showBanner("jerad","SAVE LOADED",`${selectedPilot.name} resumed at Wave ${state.wave}!`,"normal",true);return true;
   }catch(_){return false}
 }
@@ -957,6 +1173,26 @@ document.getElementById("btn-restart-run").onclick=()=>{document.getElementById(
 document.getElementById("btn-end-run").onclick=()=>{document.getElementById("pause-overlay").classList.add("hidden");finishGame(selectedMode==="endless"?"endless_exit":"abort")};
 document.getElementById("btn-next-briefing").onclick=()=>{briefingIdx=(briefingIdx+1)%ARMORY_BRIEFINGS.length;const b=ARMORY_BRIEFINGS[briefingIdx];document.getElementById("intro-cmd-img").src=COMMANDERS[b.cmd].src;document.getElementById("intro-cmd-role").textContent=b.role;document.getElementById("intro-cmd-text").textContent=b.text;playPickupSound("shard")};
 document.getElementById("btn-to-hangar").onclick=()=>{ensureAudio();document.getElementById("armory-overlay").classList.add("hidden");document.getElementById("story-pilot-label").textContent=`${selectedPilot.name} (${selectedPilot.handle}) • Struggle Story`;document.getElementById("story-text").textContent=pickRandomStory(selectedPilot.id);renderHangar();document.getElementById("hangar-overlay").classList.remove("hidden");playPickupSound("shard")};
+
+// Game Info & Tutorial triggers
+document.getElementById("btn-open-info").onclick=()=>{renderGameInfo(activeInfoTab);document.getElementById("info-overlay").classList.remove("hidden");playPickupSound("shard")};
+document.getElementById("btn-pause-info").onclick=()=>{renderGameInfo(activeInfoTab);document.getElementById("info-overlay").classList.remove("hidden");playPickupSound("shard")};
+document.getElementById("btn-close-info").onclick=()=>document.getElementById("info-overlay").classList.add("hidden");
+document.querySelectorAll(".info-tab").forEach(tabBtn=>tabBtn.onclick=()=>renderGameInfo(tabBtn.getAttribute("data-tab")));
+document.getElementById("btn-replay-tutorial").onclick=()=>{
+  document.getElementById("info-overlay").classList.add("hidden");
+  document.getElementById("hangar-overlay").classList.add("hidden");
+  document.getElementById("pause-overlay").classList.add("hidden");
+  if(!gameRunning){resetRunState();gameRunning=true;isPaused=false}
+  else isPaused=false;
+  startRamzTutorial(false);
+};
+document.getElementById("btn-pause-tut").onclick=()=>{
+  document.getElementById("pause-overlay").classList.add("hidden");
+  isPaused=false;
+  startRamzTutorial(false);
+};
+
 document.getElementById("mode-normal").onclick=()=>{selectedMode="normal";renderHangar();playPickupSound("shard")};
 document.getElementById("mode-hard").onclick=()=>{if(!unlocks.hard){playHitSound();return}selectedMode="hard";renderHangar();playPickupSound("shard")};
 document.getElementById("mode-death").onclick=()=>{if(!unlocks.death){playHitSound();return}selectedMode="death";renderHangar();playPickupSound("shard")};
@@ -986,8 +1222,8 @@ function spawnEnemy(){
   if(state.wave>=3&&roll>.64){type="fud";r=22;vy=1.3*ss;hp=hs+2}
   else if(state.wave>=2&&roll<.28){type="meteoroid";r=24;vy=1.45*ss;hp=hs+3}
   const craters=[];for(let c=0;c<4;c++){const ca=Math.random()*Math.PI*2,cd=Math.random()*(r*.42);craters.push({x:Math.cos(ca)*cd,y:Math.sin(ca)*cd,cr:3+Math.random()*3.5})}
-  const m=Math.max(28,r*getEntityScale()+12);
-  state.enemies.push({type,x:m+Math.random()*Math.max(40,width-m*2),y:-34,vx:(Math.random()-.5)*2.1*ss,vy,rot:Math.random()*Math.PI*2,vRot:(Math.random()-.5)*.04,craters,r,hp,maxHp:hp,fireTimer:Math.max(1,(2.2-state.wave*.03)/dm)+Math.random()});
+  const m=Math.max(36,r*1.5*getEntityScale()+14);
+  state.enemies.push({type,x:m+Math.random()*Math.max(40,width-m*2),y:-42,vx:(Math.random()-.5)*2.1*ss,vy,rot:Math.random()*Math.PI*2,vRot:(Math.random()-.5)*.04,craters,r,hp,maxHp:hp,fireTimer:Math.max(1,(2.2-state.wave*.03)/dm)+Math.random()});
 }
 
 function maybeSpawnDrops(x,y){
@@ -1024,7 +1260,7 @@ function loop(now){
   const sc=getEntityScale(),mbs=isMobileView()?.76:1,mss=isMobileView()?.65:1;
   if(state.screenShake>0)state.screenShake=Math.max(0,state.screenShake-dt*28);
 
-  const warpMult=(gameRunning&&!isPaused)?((state.overdriveTimer>0||state.bonusStageTimer>0)?2.6:state.bossActive?1.9:1.35):0.4;
+  const warpMult=(gameRunning&&!isPaused&&!tutorialActive)?((state.overdriveTimer>0||state.bonusStageTimer>0)?2.6:state.bossActive?1.9:1.35):0.4;
   state.nebulas.forEach(nb=>{nb.y+=nb.vy*dt*warpMult;if(nb.y>1.35)nb.y=-0.35});
   state.stars.forEach(s=>{
     s.y+=s.speed*warpMult*(dt*60);
@@ -1032,7 +1268,7 @@ function loop(now){
   });
 
   if(readyTimer>0){readyTimer-=dt;document.getElementById("ready-count").textContent=Math.max(1,Math.ceil(readyTimer));if(readyTimer<=0)beginActiveCombat()}
-  else if(gameRunning&&!isPaused){
+  else if(gameRunning&&!isPaused&&!tutorialActive){
     updateBossBGM(dt);
 
     if(state.playerDyingTimer>0){
@@ -1067,7 +1303,7 @@ function loop(now){
 
     if(state.bossDying){
       const bd=state.bossDying;bd.timer-=dt;bd.burstTick-=dt;
-      if(bd.burstTick<=0){bd.burstTick=.28;const bx=bd.x+(Math.random()-.5)*90*sc,by=bd.y+(Math.random()-.5)*60*sc;spawnExplosion(bx,by,Math.random()<.5?"#ffcf48":"#ff3b6b",18);state.shockRings.push({x:bx,y:by,r:12*sc,life:.75,hit:true,friendly:true});playExplosionSound(false)}
+      if(bd.burstTick<=0){bd.burstTick=.28;const bx=bd.x+(Math.random()-.5)*110*sc,by=bd.y+(Math.random()-.5)*75*sc;spawnExplosion(bx,by,Math.random()<.5?"#ffcf48":"#ff3b6b",18);state.shockRings.push({x:bx,y:by,r:12*sc,life:.75,hit:true,friendly:true});playExplosionSound(false)}
       if(bd.timer<=0)startBonusStage();
     }
     if(state.bonusStageTimer>0){
@@ -1106,13 +1342,15 @@ function loop(now){
 
     let bossClearedNow=null;
     state.enemies.forEach(en=>{
-      const er=en.r*sc;if(en.rot!==undefined)en.rot+=en.vRot*(dt*60);
+      const visMult=en.type==="boss"?1.2:1.12;
+      const er=en.r*sc*visMult;if(en.rot!==undefined)en.rot+=en.vRot*(dt*60);
       if(en.type==="boss"){
         const hr=en.hp/en.maxHp;
         if(!en.drop75&&hr<=.75&&en.hp>0){en.drop75=true;spawnBossMilestoneDrop(en.x,en.y+20*sc,75)}
         if(!en.drop50&&hr<=.5&&en.hp>0){en.drop50=true;spawnBossMilestoneDrop(en.x,en.y+20*sc,50)}
         if(!en.drop25&&hr<=.25&&en.hp>0){en.drop25=true;spawnBossMilestoneDrop(en.x,en.y+20*sc,25)}
-        const bMin=er+24*sc,bMax=Math.max(bMin+20,width-er-24*sc);
+        const halfBoss=getBossSpriteSize(en.r)*.5;
+        const bMin=halfBoss+16,bMax=Math.max(bMin+24,width-halfBoss-16);
         if(en.y<en.targetY){en.y+=en.vy*(dt*60)}
         else{
           const enr=en.hp<en.maxHp*.5;
@@ -1123,24 +1361,24 @@ function loop(now){
           en.specialTimer-=dt;en.fireTimer-=dt;
           if(en.bossLevel===5){
             if(en.specialTimer<=0){en.specialTimer=3.4;spawnExplosion(en.x,en.y,"#c084fc",14);const sMin=Math.max(bMin,width*.22),sMax=Math.min(bMax,width*.78);en.x=sMin+Math.random()*Math.max(20,sMax-sMin);spawnExplosion(en.x,en.y,"#c084fc",10)}
-            if(en.fireTimer<=0){en.fireTimer=1.35;[-2.6,-1.1,1.1,2.6].forEach(vx=>state.enemyBullets.push({x:en.x,y:en.y+26*sc,vx:vx*mss,vy:4.3*mbs,r:6,color:"#c084fc"}))}
+            if(en.fireTimer<=0){en.fireTimer=1.35;[-2.6,-1.1,1.1,2.6].forEach(vx=>state.enemyBullets.push({x:en.x,y:en.y+halfBoss*.65,vx:vx*mss,vy:4.3*mbs,r:6,color:"#c084fc"}))}
           }else if(en.bossLevel===9){
             if(en.specialTimer<=0){en.specialTimer=4.2;state.shockRings.push({x:en.x,y:en.y,r:28*sc,life:2.2,hit:false})}
-            if(en.fireTimer<=0){en.fireTimer=1.4;[-1.9,0,1.9].forEach(vx=>state.enemyBullets.push({x:en.x,y:en.y+32*sc,vx:vx*mss,vy:3.9*mbs,r:7.5,color:"#ff7b54"}))}
+            if(en.fireTimer<=0){en.fireTimer=1.4;[-1.9,0,1.9].forEach(vx=>state.enemyBullets.push({x:en.x,y:en.y+halfBoss*.7,vx:vx*mss,vy:3.9*mbs,r:7.5,color:"#ff7b54"}))}
           }else if(en.bossLevel===13){
-            if(en.specialTimer<=0){en.specialTimer=4.4;[-42*sc,42*sc].forEach(ox=>state.enemies.push({type:"bot",x:en.x+ox,y:en.y+24*sc,vx:ox*.04,vy:2.1*mbs,r:18,hp:2,maxHp:2,fireTimer:1.9}))}
-            if(en.fireTimer<=0){en.fireTimer=.62;en.spiralAngle+=.55;state.enemyBullets.push({x:en.x,y:en.y+18*sc,vx:Math.cos(en.spiralAngle)*3*mss,vy:(Math.abs(Math.sin(en.spiralAngle))*3.2+2)*mbs,r:5.5,color:"#38e8ff"})}
+            if(en.specialTimer<=0){en.specialTimer=4.4;[-42*sc,42*sc].forEach(ox=>state.enemies.push({type:"bot",x:en.x+ox,y:en.y+halfBoss*.55,vx:ox*.04,vy:2.1*mbs,r:18,hp:2,maxHp:2,fireTimer:1.9}))}
+            if(en.fireTimer<=0){en.fireTimer=.62;en.spiralAngle+=.55;state.enemyBullets.push({x:en.x,y:en.y+halfBoss*.45,vx:Math.cos(en.spiralAngle)*3*mss,vy:(Math.abs(Math.sin(en.spiralAngle))*3.2+2)*mbs,r:5.5,color:"#38e8ff"})}
           }else if(en.bossLevel===17){
-            if(en.specialTimer<=0){en.specialTimer=3.8;state.bossLasers.push({x:en.x-34*sc,w:16,life:1.2,active:false});state.bossLasers.push({x:en.x+34*sc,w:16,life:1.2,active:false})}
-            if(en.fireTimer<=0){en.fireTimer=1.2;const a=Math.atan2(p.y-en.y,p.x-en.x);state.enemyBullets.push({x:en.x,y:en.y+28*sc,vx:Math.cos(a)*4.5*mbs,vy:Math.sin(a)*4.5*mbs,r:6.5,color:"#ffcf48"})}
+            if(en.specialTimer<=0){en.specialTimer=3.8;state.bossLasers.push({x:en.x-36*sc,w:16,life:1.2,active:false});state.bossLasers.push({x:en.x+36*sc,w:16,life:1.2,active:false})}
+            if(en.fireTimer<=0){en.fireTimer=1.2;const a=Math.atan2(p.y-en.y,p.x-en.x);state.enemyBullets.push({x:en.x,y:en.y+halfBoss*.65,vx:Math.cos(a)*4.5*mbs,vy:Math.sin(a)*4.5*mbs,r:6.5,color:"#ffcf48"})}
           }else{
-            if(en.specialTimer<=0){en.specialTimer=3.7;const c=isMobileView()?8:10;for(let k=0;k<c;k++){const a=(k/c)*Math.PI;state.enemyBullets.push({x:en.x,y:en.y+22*sc,vx:Math.cos(a)*3.5*mss,vy:(Math.sin(a)*3.5+1.2)*mbs,r:6,color:"#ff3b6b"})}}
-            if(en.fireTimer<=0){en.fireTimer=1.05;[-3.1,-1.55,0,1.55,3.1].forEach(vx=>state.enemyBullets.push({x:en.x,y:en.y+34*sc,vx:vx*mss,vy:4.3*mbs,r:6.5,color:"#ffcf48"}))}
+            if(en.specialTimer<=0){en.specialTimer=3.7;const c=isMobileView()?8:10;for(let k=0;k<c;k++){const a=(k/c)*Math.PI;state.enemyBullets.push({x:en.x,y:en.y+halfBoss*.5,vx:Math.cos(a)*3.5*mss,vy:(Math.sin(a)*3.5+1.2)*mbs,r:6,color:"#ff3b6b"})}}
+            if(en.fireTimer<=0){en.fireTimer=1.05;[-3.1,-1.55,0,1.55,3.1].forEach(vx=>state.enemyBullets.push({x:en.x,y:en.y+halfBoss*.7,vx:vx*mss,vy:4.3*mbs,r:6.5,color:"#ffcf48"}))}
           }
         }
       }else{
         en.x+=en.vx*(dt*60);en.y+=en.vy*(dt*60);
-        const sb=er+12;if(en.x<=sb&&en.vx<0){en.x=sb;en.vx=Math.abs(en.vx)}else if(en.x>=width-sb&&en.vx>0){en.x=width-sb;en.vx=-Math.abs(en.vx)}
+        const sb=er+14;if(en.x<=sb&&en.vx<0){en.x=sb;en.vx=Math.abs(en.vx)}else if(en.x>=width-sb&&en.vx>0){en.x=width-sb;en.vx=-Math.abs(en.vx)}
         if(en.type==="fud"){en.fireTimer-=dt;if(en.fireTimer<=0){en.fireTimer=Math.max(1.2,2.3-state.wave*.035);state.enemyBullets.push({x:en.x,y:en.y+er,vx:0,vy:3.8*mbs,r:5,color:"#ff4d6d"})}}
       }
       state.bullets.forEach(b=>{
@@ -1158,7 +1396,7 @@ function loop(now){
         else{state.combo+=1;state.comboTimer=3;state.score+=(35+Math.min(25,state.combo*2))*(state.multTimer>0?2:1);state.waveKills+=1;state.guardianCharge=Math.min(100,state.guardianCharge+8*state.upgrades.guardianChargeScale);spawnExplosion(en.x,en.y,"#ff4d6d",12);maybeSpawnDrops(en.x,en.y);playExplosionSound(false);updateHUD()}
       }
       if(!en.dead&&Math.hypot(en.x-p.x,en.y-p.y)<er+pHitR-4){if(en.type!=="boss")en.dead=true;damagePlayer()}
-      if(en.y>height+40)en.dead=true;
+      if(en.y>height+60)en.dead=true;
     });
     state.enemies=state.enemies.filter(e=>!e.dead);
     if(bossClearedNow)startBossDeathSequence(bossClearedNow);
@@ -1229,7 +1467,7 @@ function drawPlayerShip(){
   const shipImg=loadedImgs["player_ship"];
   if(shipImg){
     if(state.overdriveTimer>0){ctx.shadowColor="#ffcf48";ctx.shadowBlur=16}
-    ctx.drawImage(shipImg,-46,-46,92,92);
+    ctx.drawImage(shipImg,-48,-48,96,96);
     ctx.shadowBlur=0;
     drawAvatarCircle("pilot_"+selectedPilot.id,0,16,10.5,selectedPilot.name,selectedPilot.accent);
   }else{
@@ -1246,25 +1484,31 @@ function drawPlayerShip(){
 
 function drawBossHull(lvl,r,name,hp,mhp,spriteKey){
   const bImg=loadedImgs[spriteKey||`boss${lvl===5?1:lvl===9?2:lvl===13?3:lvl===17?4:5}`];
+  const sz=getBossSpriteSize(r);
   if(bImg){
-    const sz=r*2.65;
-    if(hp>0&&hp<mhp*.5){ctx.shadowColor="#ff3b6b";ctx.shadowBlur=18}
+    if(hp>0&&hp<mhp*.5){ctx.shadowColor="#ff3b6b";ctx.shadowBlur=22}
     ctx.drawImage(bImg,-sz/2,-sz/2,sz,sz);
     ctx.shadowBlur=0;
   }else{
-    ctx.lineWidth=3.2;
+    ctx.save();ctx.scale(sz/135,sz/135);ctx.lineWidth=3.2;
     if(lvl===5){ctx.fillStyle="#1d1038";ctx.strokeStyle="#c084fc";ctx.beginPath();ctx.moveTo(0,r+18);ctx.lineTo(r+28,-12);ctx.lineTo(14,-r+6);ctx.lineTo(0,-r-8);ctx.lineTo(-14,-r+6);ctx.lineTo(-r-28,-12);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle="#e879f9";ctx.beginPath();ctx.arc(0,4,12,0,Math.PI*2);ctx.fill()}
     else if(lvl===9){ctx.fillStyle="#361811";ctx.strokeStyle="#ff7b54";ctx.beginPath();ctx.moveTo(-22,r+14);ctx.lineTo(22,r+14);ctx.lineTo(r+24,4);ctx.lineTo(r+14,-r);ctx.lineTo(-r-14,-r);ctx.lineTo(-r-24,4);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle="#ff5400";ctx.beginPath();ctx.arc(0,2,18,0,Math.PI*2);ctx.fill()}
     else if(lvl===13){ctx.fillStyle="#10273d";ctx.strokeStyle="#38e8ff";ctx.beginPath();ctx.moveTo(0,r+14);ctx.lineTo(r+30,12);ctx.lineTo(18,0);ctx.lineTo(r+26,-r);ctx.lineTo(0,-14);ctx.lineTo(-r-26,-r);ctx.lineTo(-18,0);ctx.lineTo(-r-30,12);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle="#38e8ff";ctx.beginPath();ctx.arc(0,0,14,0,Math.PI*2);ctx.fill()}
     else if(lvl===17){ctx.fillStyle="#1f2438";ctx.strokeStyle="#ffcf48";ctx.beginPath();ctx.moveTo(0,r+16);ctx.lineTo(30,r+4);ctx.lineTo(r+22,-r+4);ctx.lineTo(-r-22,-r+4);ctx.lineTo(-30,r+4);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle="#38e8ff";ctx.fillRect(-40,10,8,28);ctx.fillRect(32,10,8,28);ctx.fillStyle="#ffcf48";ctx.beginPath();ctx.arc(0,0,15,0,Math.PI*2);ctx.fill()}
     else{const g=ctx.createLinearGradient(0,-r,0,r+20);g.addColorStop(0,"#4f0f2e");g.addColorStop(1,"#180614");ctx.fillStyle=g;ctx.strokeStyle="#ffcf48";ctx.beginPath();ctx.moveTo(0,r+22);ctx.lineTo(28,r+8);ctx.lineTo(r+34,-4);ctx.lineTo(r+18,-r-6);ctx.lineTo(-r-18,-r-6);ctx.lineTo(-r-34,-4);ctx.lineTo(-28,r+8);ctx.closePath();ctx.fill();ctx.stroke();[[-24,2,9],[24,2,9],[0,6,17]].forEach(([cx,cy,cr])=>{ctx.fillStyle="#ff3b6b";ctx.beginPath();ctx.arc(cx,cy,cr,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#ffcf48";ctx.lineWidth=1.8;ctx.stroke()})}
+    ctx.restore();
   }
-  if(mhp>0){const bw=134;ctx.fillStyle="rgba(0,0,0,.78)";ctx.fillRect(-bw/2,-r-28,bw,8);ctx.fillStyle=hp<mhp*.5?"#ff3b6b":"#ffcf48";ctx.fillRect(-bw/2,-r-28,bw*Math.max(0,hp/mhp),8);ctx.fillStyle="#fff";ctx.font="900 11px sans-serif";ctx.textAlign="center";ctx.fillText(name||"CAPITAL BOSS",0,-r-33)}
+  if(mhp>0){
+    const topY=-sz/2-12,bw=Math.min(176,Math.max(110,sz*.78));
+    ctx.fillStyle="rgba(0,0,0,.82)";ctx.fillRect(-bw/2,topY,bw,9);
+    ctx.fillStyle=hp<mhp*.5?"#ff3b6b":"#ffcf48";ctx.fillRect(-bw/2,topY,bw*Math.max(0,hp/mhp),9);
+    ctx.fillStyle="#fff";ctx.font="900 11.5px sans-serif";ctx.textAlign="center";ctx.fillText(name||"CAPITAL BOSS",0,topY-5);
+  }
 }
 
 function drawEnemyShip(en){
-  const sc=getEntityScale();ctx.save();ctx.translate(en.x,en.y);ctx.scale(sc,sc);
-  if(en.type==="boss"){drawBossHull(en.bossLevel,en.r,en.name,en.hp,en.maxHp,en.spriteKey)}
+  const sc=getEntityScale()*1.5;ctx.save();ctx.translate(en.x,en.y);ctx.scale(sc,sc);
+  if(en.type==="boss"){ctx.scale(1/1.5,1/1.5);drawBossHull(en.bossLevel,en.r,en.name,en.hp,en.maxHp,en.spriteKey)}
   else if(en.type==="fud"){
     const fudImg=loadedImgs["enemy_fud"];
     if(fudImg){const sz=en.r*2.4;ctx.drawImage(fudImg,-sz/2,-sz/2,sz,sz)}
@@ -1349,7 +1593,7 @@ function draw(){
     ctx.fillStyle="#e2e8f0";ctx.fillRect(-2.5,-6,5,13);ctx.fillStyle="#ff3b6b";ctx.beginPath();ctx.moveTo(0,-11);ctx.lineTo(3.5,-6);ctx.lineTo(-3.5,-6);ctx.closePath();ctx.fill();ctx.fillStyle="#ffcf48";ctx.fillRect(-4.5,4,9,3);ctx.restore();
   });
   state.enemyBullets.forEach(eb=>{ctx.fillStyle=eb.color||"#ff4d6d";ctx.beginPath();ctx.arc(eb.x,eb.y,eb.r*sc,0,Math.PI*2);ctx.fill()});
-  if(state.bossDying){const bd=state.bossDying;ctx.save();ctx.translate(bd.x+(Math.random()-.5)*10*sc,bd.y+(Math.random()-.5)*8*sc);ctx.scale(sc,sc);ctx.globalAlpha=Math.max(.2,bd.timer/2.2);drawBossHull(bd.bossLevel,50,bd.name,0,0,bd.spriteKey);ctx.restore()}
+  if(state.bossDying){const bd=state.bossDying;ctx.save();ctx.translate(bd.x+(Math.random()-.5)*12*sc,bd.y+(Math.random()-.5)*10*sc);ctx.scale(sc,sc);ctx.globalAlpha=Math.max(.2,bd.timer/2.2);drawBossHull(bd.bossLevel,bd.r||50,bd.name,0,0,bd.spriteKey);ctx.restore()}
   state.enemies.forEach(drawEnemyShip);
   if(gameRunning||readyTimer>0||state.player.hp>0)drawPlayerShip();
   state.strikeBeams.forEach(sb=>{ctx.save();ctx.globalAlpha=Math.max(0,sb.life*2);ctx.fillStyle=sb.color;ctx.fillRect(sb.x-8*sc,0,16*sc,height);ctx.restore()});
