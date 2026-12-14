@@ -125,7 +125,7 @@ button.danger{background:rgba(255,59,107,.16);color:#ff8aa8;font-weight:700;bord
   </div>
   <div id="sub-hud"><div class="pill-group" id="perm-pills"><span class="s-pill">PWR LV1</span><span class="s-pill token">TOKENS: 0 (0/3)</span></div><div class="pill-group" id="temp-pills"></div></div>
   <div id="cmd-banner"><img id="cmd-img" src="assets/ramz000.png" alt="Commander" /><div><div class="cmd-role" id="cmd-role">Fleet Command</div><div class="cmd-text" id="cmd-text">Systems online.</div></div></div>
-  <div id="ready-strip" class="hidden"><div class="cmd-role" id="ready-mode-tag">NORMAL CAMPAIGN • 20 LEVELS</div><div style="font-size:19px;font-weight:900;margin:4px 0;" id="ready-title">ARMING STARFIGHTER...</div><div class="sub" style="margin-bottom:12px;">Launching in <strong id="ready-count">3</strong>s — Tap/Slide Direct, Thumb Joystick (🕹️), or WASD/Arrows!</div><button class="primary" id="btn-start-now">START NOW</button></div>
+  <div id="ready-strip" class="hidden"><div class="cmd-role" id="ready-mode-tag">NORMAL CAMPAIGN • 20 LEVELS</div><div style="font-size:19px;font-weight:900;margin:4px 0;" id="ready-title">ARMING STARFIGHTER...</div><div class="sub" style="margin-bottom:12px;">Launching in <strong id="ready-count">3</strong>s — Tail-Control Direct, Thumb Joystick (🕹️), or WASD/Arrows!</div><button class="primary" id="btn-start-now">START NOW</button></div>
   <div id="thumb-pad" class="hidden"><div id="thumb-knob"></div></div>
   <div id="guardian-bar">
     <div class="meter-wrap" title="Collect 10 Glowing Shards for Missiles, Nova Blast, or Rail Laser (14s)!"><div class="hud-title">Shards <span id="shard-count" style="color:var(--gold)">0/10</span></div><div class="charge-track"><div class="shard-fill" id="shard-fill"></div></div></div>
@@ -349,7 +349,7 @@ function cycleControlMode(){
   document.getElementById("thumb-knob").style.transform="translate(0px,0px)";
   syncControlModeUI();playTone(680,"triangle",.07,.05);
   const m=getControlMode();
-  showBanner("jerad",`CONTROL: ${m.toUpperCase()}`,m==="direct"?"Exact tap/slide tracking—ship moves right to your touch!":m==="joystick"?"Use the bottom-left Thumb Joystick for steady speed!":"Throttled relative drag active!","normal",true);
+  showBanner("jerad",`CONTROL: ${m.toUpperCase()}`,m==="direct"?"Tail-control direct tracking active—clear view above your thumb!":m==="joystick"?"Use the bottom-left Thumb Joystick for steady speed!":"Throttled relative drag active!","normal",true);
 }
 document.getElementById("btn-ctrl-mode").onclick=cycleControlMode;
 document.getElementById("btn-pause-ctrl").onclick=cycleControlMode;
@@ -368,10 +368,29 @@ const state={
   screenShake:0,screenFlash:null,floatingTexts:[],slashLines:[],strikeBeams:[],laserBeams:[],bossLasers:[],shockRings:[],
   upgrades:{firePowerLevel:1,fireRateLevel:1,hullLevel:1,wingDrones:false,guardianChargeScale:1},
   player:{x:0,y:0,targetX:0,targetY:0,vx:0,r:25,hp:3,maxHp:3,shield:false,invuln:0,nearMissCd:0},
-  bullets:[],missiles:[],enemyBullets:[],enemies:[],powerups:[],shardDrops:[],bonusDrops:[],bossBoostDrops:[],particles:[],stars:[]
+  bullets:[],missiles:[],enemyBullets:[],enemies:[],powerups:[],shardDrops:[],bonusDrops:[],bossBoostDrops:[],particles:[],
+  stars:[],nebulas:[]
 };
 resize();
-for(let i=0;i<85;i++)state.stars.push({x:Math.random()*2000,y:Math.random()*2000,size:Math.random()*2.1+.6,speed:Math.random()*1.8+.5});
+
+// 3-Layer Parallax Starfield (far, mid, near) + Soft Drifting Space Nebulas
+for(let i=0;i<115;i++){
+  const layer=i<55?0:(i<92?1:2);
+  state.stars.push({
+    x:Math.random()*2000,
+    y:Math.random()*2000,
+    layer,
+    size:layer===0?(Math.random()*.9+.45):layer===1?(Math.random()*1.2+.85):(Math.random()*1.5+1.3),
+    speed:layer===0?(Math.random()*.45+.25):layer===1?(Math.random()*.95+.7):(Math.random()*1.55+1.45),
+    alpha:layer===0?.38:layer===1?.68:.95,
+    color:layer===2&&Math.random()<.45?"#a5f3fc":"#eef4ff"
+  });
+}
+state.nebulas=[
+  {x:.22,y:.2,r:.42,vy:.012,color:"rgba(124,58,237,0.11)"},
+  {x:.78,y:.58,r:.48,vy:.009,color:"rgba(56,232,255,0.08)"},
+  {x:.48,y:.92,r:.38,vy:.015,color:"rgba(236,72,153,0.07)"}
+];
 
 function getNextBurnRate(){return BURN_SCHEDULE[state.breaksUsed]??.40}
 function getBurnAmount(){return Math.floor(state.score*getNextBurnRate())}
@@ -676,8 +695,10 @@ function clientToCanvas(cx,cy){
 function setDirectTarget(cx,cy){
   const pt=clientToCanvas(cx,cy);
   const b=getSafePlayBounds();
+  // Mobile tail-control offset (48px above finger); PC stays exact (0)
+  const tailOffsetY=isMobileView()?48:0;
   state.player.targetX=Math.max(b.minX,Math.min(b.maxX,pt.x));
-  state.player.targetY=Math.max(b.minY,Math.min(b.maxY,pt.y));
+  state.player.targetY=Math.max(b.minY,Math.min(b.maxY,pt.y-tailOffsetY));
 }
 canvas.addEventListener("pointerdown",e=>{
   if(getControlMode()==="joystick"||activePointerId!==null)return;
@@ -800,7 +821,13 @@ function loop(now){
   const dt=Math.max(.008,Math.min(.033,(now-lastTime)/1000));lastTime=now;
   const sc=getEntityScale(),mbs=isMobileView()?.76:1,mss=isMobileView()?.65:1;
   if(state.screenShake>0)state.screenShake=Math.max(0,state.screenShake-dt*28);
-  state.stars.forEach(s=>{s.y+=s.speed*(gameRunning&&!isPaused?1.5:.45)*(dt*60);if(s.y>height){s.y=0;s.x=Math.random()*width}});
+
+  const warpMult=(gameRunning&&!isPaused)?((state.overdriveTimer>0||state.bonusStageTimer>0)?2.6:state.bossActive?1.9:1.35):0.4;
+  state.nebulas.forEach(nb=>{nb.y+=nb.vy*dt*warpMult;if(nb.y>1.35)nb.y=-0.35});
+  state.stars.forEach(s=>{
+    s.y+=s.speed*warpMult*(dt*60);
+    if(s.y>height+12){s.y=-8;s.x=Math.random()*width}
+  });
 
   if(readyTimer>0){readyTimer-=dt;document.getElementById("ready-count").textContent=Math.max(1,Math.ceil(readyTimer));if(readyTimer<=0)beginActiveCombat()}
   else if(gameRunning&&!isPaused){
@@ -1026,8 +1053,34 @@ function draw(){
   ctx.save();
   if(state.screenShake>0&&shakeEnabled)ctx.translate((Math.random()-.5)*state.screenShake,(Math.random()-.5)*state.screenShake);
   ctx.clearRect(-20,-20,width+40,height+40);
+
+  // Soft Drifting Space Nebulas
+  state.nebulas.forEach(nb=>{
+    const nx=nb.x*width,ny=nb.y*height,nr=nb.r*Math.max(width,height);
+    const ng=ctx.createRadialGradient(nx,ny,0,nx,ny,nr);
+    ng.addColorStop(0,nb.color);
+    ng.addColorStop(1,"rgba(6,8,18,0)");
+    ctx.fillStyle=ng;
+    ctx.fillRect(0,0,width,height);
+  });
+
   if(state.bossAlertTimer>0){ctx.fillStyle=`rgba(255,40,80,${.08+Math.abs(Math.sin(performance.now()*.012))*.14})`;ctx.fillRect(0,0,width,height)}
-  ctx.fillStyle="rgba(220,235,255,.75)";state.stars.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.size,0,Math.PI*2);ctx.fill()});
+
+  // 3-Layer Parallax Starfield + Warp Streaks
+  const warpMode=(gameRunning&&!isPaused)&&(state.overdriveTimer>0||state.bonusStageTimer>0||state.bossActive);
+  state.stars.forEach(s=>{
+    ctx.save();
+    ctx.globalAlpha=s.alpha;
+    ctx.fillStyle=s.color;
+    if(warpMode&&s.layer>=1){
+      const streakH=(state.overdriveTimer>0||state.bonusStageTimer>0)?(s.layer===2?16:9):(s.layer===2?10:6);
+      ctx.fillRect(s.x-s.size*.45,s.y-streakH,s.size*.9,streakH);
+    }else{
+      ctx.beginPath();ctx.arc(s.x,s.y,s.size,0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
+  });
+
   if(gameRunning&&!isPaused){const b=getSafePlayBounds();ctx.save();ctx.strokeStyle="rgba(56,232,255,.14)";ctx.setLineDash([6,8]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(16,b.maxY+Math.round(28*sc));ctx.lineTo(width-16,b.maxY+Math.round(28*sc));ctx.stroke();ctx.restore()}
 
   state.shockRings.forEach(sr=>{ctx.save();ctx.globalAlpha=Math.max(0,sr.life/1.4);ctx.strokeStyle=sr.friendly?"#ffcf48":"#ff7b54";ctx.lineWidth=(sr.friendly?3.5:4)*Math.max(.75,sc);ctx.beginPath();ctx.arc(sr.x,sr.y,sr.r,0,Math.PI*2);ctx.stroke();ctx.restore()});
