@@ -8,7 +8,7 @@
 :root{--bg-dark:#060812;--panel-bg:rgba(13,19,36,.92);--border:rgba(130,175,255,.25);--cyan:#38e8ff;--purple:#b86bff;--gold:#ffcf48;--crimson:#ff3b6b;--emerald:#34d399;--text:#f3f6ff;--muted:#9aa7c7}
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg-dark);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
-#game-wrap{position:relative;width:100vw;height:100vh;background:radial-gradient(circle at 50% 18%,#162247 0%,#060812 78%)}
+#game-wrap{position:fixed;inset:0;width:100%;height:100%;background:radial-gradient(circle at 50% 18%,#162247 0%,#060812 78%)}
 canvas{display:block;width:100%;height:100%;touch-action:none}
 #hud{position:fixed;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;gap:5px;z-index:12;pointer-events:none}
 .hud-box{background:var(--panel-bg);border:1px solid var(--border);backdrop-filter:blur(8px);border-radius:11px;padding:5px 8px;display:flex;align-items:center;gap:7px;box-shadow:0 6px 20px rgba(0,0,0,.4);pointer-events:auto;white-space:nowrap}
@@ -322,11 +322,17 @@ function clampPlayerToSafeZone(p){
   if(p.targetY!==undefined)p.targetY=Math.max(b.minY,Math.min(b.maxY,p.targetY));
 }
 function resize(){
-  const dpr=Math.min(window.devicePixelRatio||1,2);width=window.innerWidth;height=window.innerHeight;
-  canvas.width=Math.floor(width*dpr);canvas.height=Math.floor(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const rect=canvas.getBoundingClientRect();
+  width=Math.max(1,Math.round(rect.width||window.innerWidth));
+  height=Math.max(1,Math.round(rect.height||window.innerHeight));
+  canvas.width=Math.floor(width*dpr);
+  canvas.height=Math.floor(height*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
   if(state&&state.player)clampPlayerToSafeZone(state.player);
 }
 window.addEventListener("resize",resize);
+if(window.visualViewport)window.visualViewport.addEventListener("resize",resize);
 
 let selectedPilot=PILOTS[0],selectedMode="normal",briefingIdx=0,gameRunning=false,isPaused=false,readyTimer=0,shakeEnabled=true,boardReturnTarget="hangar",rivalNotified=false;
 const CONTROL_MODES=["direct","joystick","drag"];
@@ -483,6 +489,7 @@ function executeBurnRetry(){
 }
 
 function startReadyCountdown(){
+  resize();
   resetRunState();gameRunning=false;isPaused=false;readyTimer=3;
   const mn={normal:"NORMAL CAMPAIGN • 4 SECTORS • 20 LEVELS",hard:"HARD MODE • HIGH INTENSITY",death:"DEATH MODE • EXTREME GAUNTLET",endless:"ENDLESS MODE • 5 TIERS"};
   document.getElementById("ready-mode-tag").textContent=mn[selectedMode]||"MISSION READY";
@@ -659,18 +666,24 @@ function releaseJoy(e){if(e.pointerId!==joyPointerId)return;joyPointerId=null;jo
 thumbPad.addEventListener("pointerup",releaseJoy);thumbPad.addEventListener("pointercancel",releaseJoy);
 
 let activePointerId=null,lastPointerX=0,lastPointerY=0,lastMoveStamp=0;
-function setDirectTarget(cx,cy){
+function clientToCanvas(cx,cy){
   const rect=canvas.getBoundingClientRect();
-  const px=cx-rect.left;
-  const py=cy-rect.top;
+  return{
+    x:(cx-rect.left)*(width/Math.max(1,rect.width)),
+    y:(cy-rect.top)*(height/Math.max(1,rect.height))
+  };
+}
+function setDirectTarget(cx,cy){
+  const pt=clientToCanvas(cx,cy);
   const b=getSafePlayBounds();
-  state.player.targetX=Math.max(b.minX,Math.min(b.maxX,px));
-  state.player.targetY=Math.max(b.minY,Math.min(b.maxY,py));
+  state.player.targetX=Math.max(b.minX,Math.min(b.maxX,pt.x));
+  state.player.targetY=Math.max(b.minY,Math.min(b.maxY,pt.y));
 }
 canvas.addEventListener("pointerdown",e=>{
   if(getControlMode()==="joystick"||activePointerId!==null)return;
   activePointerId=e.pointerId;try{canvas.setPointerCapture(e.pointerId)}catch(_){}
-  lastPointerX=e.clientX;lastPointerY=e.clientY;lastMoveStamp=performance.now();
+  const pt=clientToCanvas(e.clientX,e.clientY);
+  lastPointerX=pt.x;lastPointerY=pt.y;lastMoveStamp=performance.now();
   if(getControlMode()==="direct"&&gameRunning&&!isPaused)setDirectTarget(e.clientX,e.clientY);
   else{state.player.targetX=state.player.x;state.player.targetY=state.player.y}
 });
@@ -679,8 +692,9 @@ canvas.addEventListener("pointermove",e=>{
   const now=performance.now();if(now-lastMoveStamp<14)return;lastMoveStamp=now;
   if(getControlMode()==="direct"){setDirectTarget(e.clientX,e.clientY)}
   else{
-    const dx=Math.max(-75,Math.min(75,e.clientX-lastPointerX)),dy=Math.max(-75,Math.min(75,e.clientY-lastPointerY));
-    lastPointerX=e.clientX;lastPointerY=e.clientY;
+    const pt=clientToCanvas(e.clientX,e.clientY);
+    const dx=Math.max(-75,Math.min(75,pt.x-lastPointerX)),dy=Math.max(-75,Math.min(75,pt.y-lastPointerY));
+    lastPointerX=pt.x;lastPointerY=pt.y;
     const b=getSafePlayBounds();
     state.player.targetX=Math.max(b.minX,Math.min(b.maxX,state.player.targetX+dx));
     state.player.targetY=Math.max(b.minY,Math.min(b.maxY,state.player.targetY+dy));
