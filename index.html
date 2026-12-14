@@ -592,7 +592,7 @@
     <div id="ready-strip" class="hidden">
       <div class="cmd-role" id="ready-mode-tag">NORMAL CAMPAIGN • 20 LEVELS</div>
       <div style="font-size:19px;font-weight:900;margin:4px 0;" id="ready-title">ARMING STARFIGHTER...</div>
-      <div class="sub" style="margin-bottom:12px;">Launching in <strong id="ready-count">3</strong>s — Drag 1:1 or use WASD/Arrows in the safe combat zone!</div>
+      <div class="sub" style="margin-bottom:12px;">Launching in <strong id="ready-count">3</strong>s — Smooth touch drag or WASD/Arrows in the safe combat zone!</div>
       <button class="primary" id="btn-start-now">START NOW</button>
     </div>
 
@@ -1028,6 +1028,8 @@
       const b = getSafePlayBounds();
       p.x = Math.max(b.minX, Math.min(b.maxX, p.x));
       p.y = Math.max(b.minY, Math.min(b.maxY, p.y));
+      if (p.targetX !== undefined) p.targetX = Math.max(b.minX, Math.min(b.maxX, p.targetX));
+      if (p.targetY !== undefined) p.targetY = Math.max(b.minY, Math.min(b.maxY, p.targetY));
     }
 
     function resize() {
@@ -1107,7 +1109,7 @@
         wingDrones: false,
         guardianChargeScale: 1
       },
-      player: { x: 0, y: 0, vx: 0, r: 25, hp: 3, maxHp: 3, shield: false, invuln: 0, nearMissCd: 0 },
+      player: { x: 0, y: 0, targetX: 0, targetY: 0, vx: 0, r: 25, hp: 3, maxHp: 3, shield: false, invuln: 0, nearMissCd: 0 },
       bullets: [],
       missiles: [],
       enemyBullets: [],
@@ -1354,8 +1356,11 @@
       };
       const startHp = selectedMode === "death" ? 2 : 3;
       const bounds = getSafePlayBounds();
+      const startX = width / 2;
+      const startY = bounds.maxY;
       state.player = {
-        x: width / 2, y: bounds.maxY,
+        x: startX, y: startY,
+        targetX: startX, targetY: startY,
         vx: 0, r: 25, hp: startHp, maxHp: startHp,
         shield: false, invuln: 0, nearMissCd: 0
       };
@@ -1393,6 +1398,8 @@
       const bounds = getSafePlayBounds();
       state.player.x = width / 2;
       state.player.y = bounds.maxY;
+      state.player.targetX = state.player.x;
+      state.player.targetY = state.player.y;
 
       document.getElementById("gameover-overlay").classList.add("hidden");
       gameRunning = true;
@@ -1554,7 +1561,7 @@
         x: width / 2,
         y: -90,
         targetY: isMobileView() ? 124 : 138,
-        vx: (levelNum === 5 ? 2.5 : 1.85) * diffMult * (isMobileView() ? 0.75 : 1),
+        vx: (levelNum === 5 ? 2.4 : 1.8) * diffMult * (isMobileView() ? 0.75 : 1),
         vy: 2.4,
         r: radiusMap[levelNum] || 48,
         hp: maxHp,
@@ -1822,7 +1829,7 @@
       updateHUD();
     }
 
-    // --- Direct 1:1 Touch / Pointer & Keyboard Controls (Zero Backlog, Spike-Clamped) ---
+    // --- Single-Locked dt Touch / Pointer & Keyboard Controls ---
     const keys = {};
     window.addEventListener("keydown", e => {
       keys[e.key.toLowerCase()] = true;
@@ -1843,6 +1850,8 @@
       try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
       lastPointerX = e.clientX;
       lastPointerY = e.clientY;
+      state.player.targetX = state.player.x;
+      state.player.targetY = state.player.y;
     });
 
     canvas.addEventListener("pointermove", e => {
@@ -1852,19 +1861,20 @@
       lastPointerX = e.clientX;
       lastPointerY = e.clientY;
 
-      // Guard only against abnormal single-event sensor teleport spikes (> 120px)
+      // Filter only abnormal single-event sensor jump spikes (> 120px)
       const dx = Math.max(-120, Math.min(120, rawDx));
       const dy = Math.max(-120, Math.min(120, rawDy));
 
-      state.player.x += dx;
-      state.player.y += dy;
-      state.player.vx = dx * 0.35;
-      clampPlayerToSafeZone(state.player);
+      const bounds = getSafePlayBounds();
+      state.player.targetX = Math.max(bounds.minX, Math.min(bounds.maxX, state.player.targetX + dx));
+      state.player.targetY = Math.max(bounds.minY, Math.min(bounds.maxY, state.player.targetY + dy));
     });
 
     function releasePointer(e) {
       if (e.pointerId !== activePointerId) return;
       activePointerId = null;
+      state.player.targetX = state.player.x;
+      state.player.targetY = state.player.y;
       state.player.vx = 0;
     }
     canvas.addEventListener("pointerup", releasePointer);
@@ -2190,7 +2200,16 @@
         const pHitR = p.r * sc;
         const keySpeed = 365;
 
-        if (activePointerId === null) {
+        if (activePointerId !== null) {
+          // Single-locked frame-rate independent exponential smoothing
+          const alpha = 1 - Math.exp(-24 * dt);
+          const prevX = p.x;
+          p.x += (p.targetX - p.x) * alpha;
+          p.y += (p.targetY - p.y) * alpha;
+          if (Math.abs(p.targetX - p.x) < 0.4) p.x = p.targetX;
+          if (Math.abs(p.targetY - p.y) < 0.4) p.y = p.targetY;
+          p.vx = (p.x - prevX) * 0.45;
+        } else {
           let moveX = 0, moveY = 0;
           if (keys["arrowleft"] || keys["a"]) moveX -= 1;
           if (keys["arrowright"] || keys["d"]) moveX += 1;
@@ -2199,9 +2218,8 @@
           p.x += moveX * keySpeed * dt;
           p.y += moveY * keySpeed * dt;
           p.vx = moveX * 4;
-        } else {
-          // Gently relax tilt angle when finger holds steady
-          p.vx *= 0.8;
+          p.targetX = p.x;
+          p.targetY = p.y;
         }
 
         clampPlayerToSafeZone(p);
@@ -2377,7 +2395,6 @@
           if (en.rot !== undefined) en.rot += en.vRot;
 
           if (en.type === "boss") {
-            // Check Boss Damage Milestones (75%, 50%, 25% HP) for Temporary Combat Boost Orbs
             const hpRatio = en.hp / en.maxHp;
             if (!en.drop75 && hpRatio <= 0.75 && en.hp > 0) {
               en.drop75 = true;
@@ -2392,6 +2409,9 @@
               spawnBossMilestoneDrop(en.x, en.y + 20 * sc, 25);
             }
 
+            const bossMinX = enHitR + 24 * sc;
+            const bossMaxX = Math.max(bossMinX + 20, width - enHitR - 24 * sc);
+
             if (en.y < en.targetY) {
               en.y += en.vy;
             } else {
@@ -2400,23 +2420,32 @@
                 en.enragedNotified = true;
                 showBanner("jerad", `⚠️ ${en.name} ENRAGED!`, "Boss core at 50%—attack speed surging!", "alert", true);
               }
-              en.x += en.vx * (enraged ? 1.42 : 1);
-              const bossSideMargin = enHitR + 24 * sc;
-              if (en.x < bossSideMargin || en.x > width - bossSideMargin) en.vx *= -1;
-            }
-            en.specialTimer -= dt;
-            en.fireTimer -= dt;
+              en.x += en.vx * (enraged ? 1.35 : 1) * (dt * 60);
+              if (en.x <= bossMinX && en.vx < 0) {
+                en.x = bossMinX;
+                en.vx = Math.abs(en.vx);
+              } else if (en.x >= bossMaxX && en.vx > 0) {
+                en.x = bossMaxX;
+                en.vx = -Math.abs(en.vx);
+              }
 
-            if (en.y >= en.targetY) {
+              // Run attack/special timers only after boss arrives at targetY
+              en.specialTimer -= dt;
+              en.fireTimer -= dt;
+
               if (en.bossLevel === 5) {
                 if (en.specialTimer <= 0) {
-                  en.specialTimer = 3.2;
+                  en.specialTimer = 3.4;
                   spawnExplosion(en.x, en.y, "#c084fc", 14);
-                  const jumpDist = 110 * sc;
-                  en.x = Math.max(enHitR + 24, Math.min(width - enHitR - 24, en.x + (Math.random() < 0.5 ? -jumpDist : jumpDist)));
+                  const safeSpan = Math.max(40, bossMaxX - bossMinX);
+                  const candidateX = bossMinX + Math.random() * safeSpan;
+                  en.x = Math.abs(candidateX - en.x) < 45 * sc
+                    ? Math.max(bossMinX, Math.min(bossMaxX, en.x + (en.x < width / 2 ? 75 * sc : -75 * sc)))
+                    : candidateX;
+                  spawnExplosion(en.x, en.y, "#c084fc", 10);
                 }
                 if (en.fireTimer <= 0) {
-                  en.fireTimer = 1.3;
+                  en.fireTimer = 1.35;
                   [-2.6, -1.1, 1.1, 2.6].forEach(vx => state.enemyBullets.push({
                     x: en.x, y: en.y + 26 * sc,
                     vx: vx * mobSpreadScale, vy: 4.3 * mobBulletScale,
@@ -2444,7 +2473,7 @@
                   });
                 }
                 if (en.fireTimer <= 0) {
-                  en.fireTimer = 0.58;
+                  en.fireTimer = 0.62;
                   en.spiralAngle += 0.55;
                   state.enemyBullets.push({
                     x: en.x, y: en.y + 18 * sc,
@@ -2494,10 +2523,16 @@
               }
             }
           } else {
-            en.x += en.vx;
-            en.y += en.vy;
+            en.x += en.vx * (dt * 60);
+            en.y += en.vy * (dt * 60);
             const sideBound = enHitR + 12;
-            if (en.x < sideBound || en.x > width - sideBound) en.vx *= -1;
+            if (en.x <= sideBound && en.vx < 0) {
+              en.x = sideBound;
+              en.vx = Math.abs(en.vx);
+            } else if (en.x >= width - sideBound && en.vx > 0) {
+              en.x = width - sideBound;
+              en.vx = -Math.abs(en.vx);
+            }
             if (en.type === "fud") {
               en.fireTimer -= dt;
               if (en.fireTimer <= 0) {
@@ -2564,7 +2599,6 @@
         state.enemies = state.enemies.filter(e => !e.dead);
         if (bossClearedNow) startBossDeathSequence(bossClearedNow);
 
-        // Boss Damage Milestone Combat Boost Drops
         state.bossBoostDrops.forEach(bb => {
           const dist = Math.hypot(p.x - bb.x, p.y - bb.y);
           if (dist < 185 * Math.max(0.8, sc)) {
@@ -3048,7 +3082,6 @@
         ctx.restore();
       });
 
-      // Draw Boss Damage Milestone Boost Orbs
       state.bossBoostDrops.forEach(bb => {
         ctx.save();
         ctx.translate(bb.x, bb.y);
