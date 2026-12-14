@@ -507,7 +507,6 @@
     .stat-box { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px; padding: 11px; text-align: center; }
     .stat-box .big { font-size: 18px; font-weight: 800; color: var(--gold); }
 
-    /* Mobile Compact Overrides */
     @media (max-width: 640px) {
       .hud-box { padding: 4px 6px; gap: 5px; }
       .hud-val { font-size: 11px; }
@@ -593,7 +592,7 @@
     <div id="ready-strip" class="hidden">
       <div class="cmd-role" id="ready-mode-tag">NORMAL CAMPAIGN • 20 LEVELS</div>
       <div style="font-size:19px;font-weight:900;margin:4px 0;" id="ready-title">ARMING STARFIGHTER...</div>
-      <div class="sub" style="margin-bottom:12px;">Launching in <strong id="ready-count">3</strong>s — Drag smoothly or use WASD/Arrows in the safe combat zone!</div>
+      <div class="sub" style="margin-bottom:12px;">Launching in <strong id="ready-count">3</strong>s — Smooth touch drag or WASD/Arrows in the safe zone!</div>
       <button class="primary" id="btn-start-now">START NOW</button>
     </div>
 
@@ -1003,7 +1002,6 @@
       return width < 650;
     }
 
-    // Unified scale factor applied to BOTH player ship, enemies, bosses, and projectiles
     function getEntityScale() {
       if (width < 400) return 0.58;
       if (width < 650) return 0.64;
@@ -1061,7 +1059,6 @@
     const BURN_SCHEDULE = [0.20, 0.30, 0.40];
 
     function calcWaveTarget(wave) {
-      // Deeper wave targets (~12–18 min complete 20-level pacing)
       return 16 + wave * 4;
     }
 
@@ -1209,7 +1206,6 @@
     let lastBannerAt = 0;
     function showBanner(cmdKey, roleText, msgText, styleType = "normal", highPriority = false) {
       const now = performance.now();
-      // Prevent low-priority banner spam on mobile
       if (!highPriority && isMobileView() && now - lastBannerAt < 3800) return;
       lastBannerAt = now;
 
@@ -1644,7 +1640,6 @@
       updateHUD();
       scheduleBossIfNeeded();
 
-      // Upgrade modal every 4th wave or after Boss Bonus Rush (~12–18 min pacing)
       if ((wasBossWave || state.wave % 4 === 0) && state.bossAlertTimer <= 0) {
         openUpgradeModal();
       }
@@ -1815,7 +1810,7 @@
       updateHUD();
     }
 
-    // --- Damped Smooth 2D Touch / Pointer & Keyboard Controls ---
+    // --- Sampling-Safe Smooth 2D Touch / Pointer & Keyboard Controls ---
     const keys = {};
     window.addEventListener("keydown", e => {
       keys[e.key.toLowerCase()] = true;
@@ -1827,37 +1822,39 @@
     window.addEventListener("keyup", e => { keys[e.key.toLowerCase()] = false; });
 
     let activePointerId = null;
-    let pointerStartX = 0;
-    let pointerStartY = 0;
-    let shipStartX = 0;
-    let shipStartY = 0;
+    let lastPointerX = 0;
+    let lastPointerY = 0;
+    let pendingDeltaX = 0;
+    let pendingDeltaY = 0;
 
     canvas.addEventListener("pointerdown", e => {
       if (activePointerId !== null) return;
       activePointerId = e.pointerId;
       try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-      pointerStartX = e.clientX;
-      pointerStartY = e.clientY;
-      shipStartX = state.player.x;
-      shipStartY = state.player.y;
-      state.player.targetX = shipStartX;
-      state.player.targetY = shipStartY;
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+      pendingDeltaX = 0;
+      pendingDeltaY = 0;
     });
 
     canvas.addEventListener("pointermove", e => {
       if (e.pointerId !== activePointerId || !gameRunning || isPaused || state.playerDyingTimer > 0) return;
-      const bounds = getSafePlayBounds();
-      // Damped sensitivity on mobile (0.78x) so finger swipes feel calm and precise, never jumpy
-      const sens = isMobileView() ? 0.78 : 1.0;
-      const rawTargetX = shipStartX + (e.clientX - pointerStartX) * sens;
-      const rawTargetY = shipStartY + (e.clientY - pointerStartY) * sens;
-      state.player.targetX = Math.max(bounds.minX, Math.min(bounds.maxX, rawTargetX));
-      state.player.targetY = Math.max(bounds.minY, Math.min(bounds.maxY, rawTargetY));
+      const dx = e.clientX - lastPointerX;
+      const dy = e.clientY - lastPointerY;
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+
+      // Filter high-rate touch micro-jitter (< 1.2px)
+      const sens = isMobileView() ? 0.58 : 1.0;
+      if (Math.abs(dx) >= 1.2) pendingDeltaX += dx * sens;
+      if (Math.abs(dy) >= 1.2) pendingDeltaY += dy * sens;
     });
 
     function releasePointer(e) {
       if (e.pointerId !== activePointerId) return;
       activePointerId = null;
+      pendingDeltaX = 0;
+      pendingDeltaY = 0;
       state.player.vx = 0;
     }
     canvas.addEventListener("pointerup", releasePointer);
@@ -2183,15 +2180,15 @@
         const keySpeed = isMobileView() ? 290 : 365;
 
         if (activePointerId !== null) {
-          // Proportional speed cap based on viewport width so mobile touch never jumps too fast
-          const maxSpeed = Math.max(360, width * 1.18);
-          const maxStep = maxSpeed * dt;
-          const lerpRate = isMobileView() ? 14 : 20;
-          const stepX = (p.targetX - p.x) * Math.min(1, dt * lerpRate);
-          const stepY = (p.targetY - p.y) * Math.min(1, dt * lerpRate);
-          p.x += Math.max(-maxStep, Math.min(maxStep, stepX));
-          p.y += Math.max(-maxStep, Math.min(maxStep, stepY));
-          p.vx = stepX * 0.4;
+          // Sampling-rate independent smooth glide cap (prevents 120Hz speed surge)
+          const maxGlidePerFrame = (isMobileView() ? 380 : 520) * dt;
+          const stepX = Math.max(-maxGlidePerFrame, Math.min(maxGlidePerFrame, pendingDeltaX * 0.65));
+          const stepY = Math.max(-maxGlidePerFrame, Math.min(maxGlidePerFrame, pendingDeltaY * 0.65));
+          p.x += stepX;
+          p.y += stepY;
+          pendingDeltaX -= stepX;
+          pendingDeltaY -= stepY;
+          p.vx = stepX * 0.35;
         } else {
           let moveX = 0, moveY = 0;
           if (keys["arrowleft"] || keys["a"]) moveX -= 1;
@@ -2201,8 +2198,6 @@
           p.x += moveX * keySpeed * dt;
           p.y += moveY * keySpeed * dt;
           p.vx = moveX * 4;
-          p.targetX = p.x;
-          p.targetY = p.y;
         }
 
         clampPlayerToSafeZone(p);
