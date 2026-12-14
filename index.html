@@ -1,8 +1,3 @@
-Haan bhai, is fresh index.html mein saare pending issues ek saath solve aur lock kar diye hain:
- * No "2x Fast-Hold" Touch Glitch: Game loop ka dt strictly clamped hai aur touch events 14ms par throttled hain, taaki screen dabaye rakhne par game kabhi fast-forward na bhage. Top-right 🕹️ button se aap DIRECT (tap/slide), JOYSTICK (bottom-left thumb pad), aur DRAG ke beech kabhi bhi switch kar sakte ho.
- * High-Contrast Glowing Shards (PC + Mobile): Shards ab bade, chamakte gold-amber diamond + pulsing outer ring + strong magnet pull (230px) ke saath aate hain, taaki meteoroids aur lasers ke beech turant dikhein.
- * Boss Anti-Stuck & Timing Lock: Boss targetY par aane ke baad hi attack/special timers shuru karega, Level 5 teleport safe center range (22%–78%) mein land karega, aur kinare par bounce cleanly clamp hoga.
- * Baaki Sabhi Features Intact: Sabhi 8 pilots ka starting score 0, boss damage milestone drops (75% / 50% / 25% HP), Boss Retry Tokens, 10-Shard rotating powers, Permanent Upgrades, Save/Load, aur 4-Sector 20-Level ladder.
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,7 +22,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .s-pill.bonus{border-color:rgba(52,211,153,.8);color:var(--emerald)}
 .s-pill.combo{border-color:rgba(184,107,255,.7);color:#e9d5ff}
 .s-pill.token{border-color:rgba(255,207,72,.55);color:#fde68a}
-#cmd-banner{position:fixed;top:86px;left:50%;transform:translateX(-50%) translateY(-14px);background:linear-gradient(135deg,rgba(16,24,52,.95),rgba(36,18,62,.95));border:1px solid var(--cyan);border-radius:13px;padding:6px 11px;display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:all .22s ease;z-index:15;max-width:92vw;box-shadow:0 8px 24px rgba(56,232,255,.22)}
+#cmd-banner{position:fixed;top:82px;left:50%;transform:translateX(-50%) translateY(-14px);background:linear-gradient(135deg,rgba(16,24,52,.95),rgba(36,18,62,.95));border:1px solid var(--cyan);border-radius:13px;padding:6px 11px;display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:all .22s ease;z-index:15;max-width:92vw;box-shadow:0 8px 24px rgba(56,232,255,.22)}
 #cmd-banner.alert{border-color:var(--crimson);background:linear-gradient(135deg,rgba(62,12,26,.96),rgba(28,12,38,.96));box-shadow:0 8px 28px rgba(255,59,107,.36)}
 #cmd-banner.bonus-mode{border-color:var(--emerald);background:linear-gradient(135deg,rgba(12,46,38,.96),rgba(20,32,58,.96));box-shadow:0 8px 28px rgba(52,211,153,.34)}
 #cmd-banner.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -105,7 +100,7 @@ button.danger{background:rgba(255,59,107,.16);color:#ff8aa8;font-weight:700;bord
 .stat-box .big{font-size:18px;font-weight:800;color:var(--gold)}
 @media(max-width:640px){
 .hud-box{padding:4px 5px;gap:4px}.hud-val{font-size:11px}.hud-title{font-size:8px}.s-pill{font-size:8.5px;padding:2px 6px}
-#cmd-banner{top:78px;padding:4px 9px;gap:6px;border-radius:10px;max-width:94vw}#cmd-banner img{width:24px;height:24px;border-width:1.5px}
+#cmd-banner{top:74px;padding:4px 9px;gap:6px;border-radius:10px;max-width:94vw}#cmd-banner img{width:24px;height:24px;border-width:1.5px}
 .cmd-role{font-size:8px}.cmd-text{font-size:10.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #thumb-pad{width:92px;height:92px;bottom:72px;left:14px}#thumb-knob{width:38px;height:38px}
 .meter-wrap{width:52px}.g-btn{padding:4px 5px;font-size:9.5px}.g-btn img{width:18px;height:18px}.roster-grid{grid-template-columns:repeat(2,1fr)}
@@ -307,8 +302,10 @@ function isMobileView(){return width<650}
 function getEntityScale(){if(width<400)return .58;if(width<650)return .64;if(width<900)return .85;return 1}
 function getSafePlayBounds(){
   const bar=document.getElementById("guardian-bar"),bh=bar?bar.offsetHeight:58,sc=getEntityScale();
-  const maxY=Math.max(210,height-bh-Math.round(48*sc+18)),minY=Math.min(maxY-50,isMobileView()?105:125),mx=Math.max(26,Math.round(38*sc));
-  return{minX:mx,maxX:Math.max(mx+40,width-mx),minY,maxY}
+  const maxY=Math.max(210,height-bh-Math.round(44*sc+16));
+  const minY=isMobileView()?76:92;
+  const mx=Math.max(24,Math.round(34*sc));
+  return{minX:mx,maxX:Math.max(mx+40,width-mx),minY:Math.min(maxY-45,minY),maxY}
 }
 function clampPlayerToSafeZone(p){
   const b=getSafePlayBounds();
@@ -459,7 +456,7 @@ function resetRunState(){
   state.bossActive=false;state.bossAlertTimer=0;state.pendingBossLevel=0;state.bossDying=null;state.bonusStageTimer=0;state.bonusCoresCaught=0;state.playerDyingTimer=0;
   state.screenShake=0;state.screenFlash=null;state.floatingTexts=[];state.slashLines=[];state.strikeBeams=[];state.laserBeams=[];state.bossLasers=[];state.shockRings=[];
   state.upgrades={firePowerLevel:1,fireRateLevel:1,hullLevel:1,wingDrones:false,guardianChargeScale:1};
-  const hp=selectedMode==="death"?2:3,b=getSafePlayBounds(),sx=width/2,sy=b.maxY;
+  const hp=selectedMode==="death"?2:3,b=getSafePlayBounds(),sx=width/2,sy=Math.round((b.minY+b.maxY)*0.65);
   state.player={x:sx,y:sy,targetX:sx,targetY:sy,vx:0,r:25,hp,maxHp:hp,shield:false,invuln:0,nearMissCd:0};
   state.bullets=[];state.missiles=[];state.enemyBullets=[];state.enemies=[];state.powerups=[];state.shardDrops=[];state.bonusDrops=[];state.bossBoostDrops=[];state.particles=[];
   updateHUD();
@@ -471,7 +468,7 @@ function executeBurnRetry(){
   state.score=Math.max(0,state.score-burnPts);state.retryTokens-=1;state.breaksUsed+=1;
   state.enemyBullets=[];state.bossLasers=[];state.enemies=[];state.bossActive=false;state.bossDying=null;state.playerDyingTimer=0;
   state.player.hp=state.player.maxHp;state.player.shield=true;state.player.invuln=2;state.combo=0;
-  const b=getSafePlayBounds();state.player.x=width/2;state.player.y=b.maxY;state.player.targetX=state.player.x;state.player.targetY=state.player.y;
+  const b=getSafePlayBounds();state.player.x=width/2;state.player.y=Math.round((b.minY+b.maxY)*0.65);state.player.targetX=state.player.x;state.player.targetY=state.player.y;
   document.getElementById("gameover-overlay").classList.add("hidden");
   gameRunning=true;isPaused=false;updateHUD();playTone(660,"triangle",.22,.08,990);
   showBanner("jerad",`🔥 BURNED ${Math.round(pct*100)}% (${burnPts.toLocaleString()} PTS)`,`Break ${state.breaksUsed}/${MAX_BREAKS} used • ${state.retryTokens} Token(s) left at Wave ${state.wave}!`,"bonus",true);
@@ -655,7 +652,7 @@ thumbPad.addEventListener("pointerup",releaseJoy);thumbPad.addEventListener("poi
 
 let activePointerId=null,lastPointerX=0,lastPointerY=0,lastMoveStamp=0;
 function setDirectTarget(cx,cy){
-  const b=getSafePlayBounds(),sc=getEntityScale(),offY=isMobileView()?Math.round(34*sc):0;
+  const b=getSafePlayBounds(),sc=getEntityScale(),offY=isMobileView()?Math.round(14*sc):0;
   state.player.targetX=Math.max(b.minX,Math.min(b.maxX,cx));
   state.player.targetY=Math.max(b.minY,Math.min(b.maxY,cy-offY));
 }
@@ -1006,7 +1003,7 @@ function draw(){
   ctx.clearRect(-20,-20,width+40,height+40);
   if(state.bossAlertTimer>0){ctx.fillStyle=`rgba(255,40,80,${.08+Math.abs(Math.sin(performance.now()*.012))*.14})`;ctx.fillRect(0,0,width,height)}
   ctx.fillStyle="rgba(220,235,255,.75)";state.stars.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.size,0,Math.PI*2);ctx.fill()});
-  if(gameRunning&&!isPaused){const b=getSafePlayBounds();ctx.save();ctx.strokeStyle="rgba(56,232,255,.14)";ctx.setLineDash([6,8]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(16,b.maxY+Math.round(30*sc));ctx.lineTo(width-16,b.maxY+Math.round(30*sc));ctx.stroke();ctx.restore()}
+  if(gameRunning&&!isPaused){const b=getSafePlayBounds();ctx.save();ctx.strokeStyle="rgba(56,232,255,.14)";ctx.setLineDash([6,8]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(16,b.maxY+Math.round(28*sc));ctx.lineTo(width-16,b.maxY+Math.round(28*sc));ctx.stroke();ctx.restore()}
 
   state.shockRings.forEach(sr=>{ctx.save();ctx.globalAlpha=Math.max(0,sr.life/1.4);ctx.strokeStyle=sr.friendly?"#ffcf48":"#ff7b54";ctx.lineWidth=(sr.friendly?3.5:4)*Math.max(.75,sc);ctx.beginPath();ctx.arc(sr.x,sr.y,sr.r,0,Math.PI*2);ctx.stroke();ctx.restore()});
   state.bossLasers.forEach(bl=>{const lw=bl.w*sc;ctx.save();if(!bl.active){ctx.strokeStyle="rgba(255,207,72,.55)";ctx.setLineDash([8,6]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(bl.x,110);ctx.lineTo(bl.x,height);ctx.stroke()}else{ctx.fillStyle="rgba(255,59,107,.78)";ctx.fillRect(bl.x-lw/2,110,lw,height);ctx.fillStyle="#fff";ctx.fillRect(bl.x-2,110,4,height)}ctx.restore()});
@@ -1015,7 +1012,6 @@ function draw(){
   state.bossBoostDrops.forEach(bb=>{ctx.save();ctx.translate(bb.x,bb.y);ctx.scale(Math.max(.75,sc),Math.max(.75,sc));ctx.fillStyle=bb.kind==="overdrive"?"#ffcf48":bb.kind==="triple"?"#b86bff":"#38e8ff";ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,bb.r,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle="#060812";ctx.font="900 11px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(bb.kind==="overdrive"?"⚡":bb.kind==="triple"?"✦":"🛡",0,1);ctx.restore()});
   state.bonusDrops.forEach(bd=>{ctx.save();ctx.translate(bd.x,bd.y);ctx.scale(sc,sc);ctx.fillStyle="#ffcf48";ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,bd.r,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle="#060812";ctx.font="900 10px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("★",0,1);ctx.restore()});
 
-  // High-Contrast Glowing Golden-Amber Shards (PC + Mobile)
   state.shardDrops.forEach(sh=>{
     const s=Math.max(.85,sc),pr=14+Math.sin(sh.pulse||0)*3;
     ctx.save();ctx.translate(sh.x,sh.y);ctx.scale(s,s);
@@ -1061,5 +1057,3 @@ requestAnimationFrame(loop);
 </script>
 </body>
 </html>
-
-Ise Notepad++ mein save karke deploy karo aur test karke batao bhai!
