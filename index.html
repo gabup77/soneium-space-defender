@@ -53,13 +53,13 @@
     /* Top HUD */
     #hud {
       position: fixed;
-      top: 10px;
-      left: 10px;
-      right: 10px;
+      top: 8px;
+      left: 8px;
+      right: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       z-index: 12;
       pointer-events: none;
     }
@@ -68,53 +68,54 @@
       background: var(--panel-bg);
       border: 1px solid var(--border);
       backdrop-filter: blur(8px);
-      border-radius: 12px;
-      padding: 6px 10px;
+      border-radius: 11px;
+      padding: 5px 8px;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       box-shadow: 0 6px 20px rgba(0,0,0,0.4);
       pointer-events: auto;
+      white-space: nowrap;
     }
 
     .hud-title {
-      font-size: 9.5px;
+      font-size: 9px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--muted);
     }
 
     .hud-val {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--cyan);
     }
 
-    .hearts { display: flex; gap: 2px; font-size: 13.5px; }
+    .hearts { display: flex; gap: 1px; font-size: 12.5px; }
 
     /* Sub-HUD Strip */
     #sub-hud {
       position: fixed;
-      top: 56px;
-      left: 10px;
-      right: 10px;
+      top: 52px;
+      left: 8px;
+      right: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       z-index: 11;
       pointer-events: none;
       flex-wrap: wrap;
     }
 
-    .pill-group { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 4px; }
     .s-pill {
       background: rgba(13, 19, 36, 0.88);
       border: 1px solid rgba(56, 232, 255, 0.35);
       color: var(--cyan);
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 2.5px 7px;
       border-radius: 999px;
     }
     .s-pill.temp { border-color: rgba(255, 207, 72, 0.7); color: var(--gold); }
@@ -122,19 +123,19 @@
     .s-pill.combo { border-color: rgba(184, 107, 255, 0.7); color: #e9d5ff; }
     .s-pill.token { border-color: rgba(255, 207, 72, 0.55); color: #fde68a; }
 
-    /* Commander & Alert Banners */
+    /* Commander & Alert Banners — Positioned Below Sub-HUD Pills */
     #cmd-banner {
       position: fixed;
-      top: 86px;
+      top: 98px;
       left: 50%;
-      transform: translateX(-50%) translateY(-18px);
+      transform: translateX(-50%) translateY(-16px);
       background: linear-gradient(135deg, rgba(16, 24, 52, 0.96), rgba(36, 18, 62, 0.96));
       border: 1px solid var(--cyan);
       border-radius: 14px;
-      padding: 8px 14px;
+      padding: 7px 12px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
@@ -158,8 +159,8 @@
     #cmd-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     #cmd-banner img {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--gold);
@@ -167,7 +168,7 @@
     }
 
     .cmd-role {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--gold);
@@ -176,7 +177,7 @@
 
     #cmd-banner.alert .cmd-role { color: var(--crimson); }
     #cmd-banner.bonus-mode .cmd-role { color: var(--emerald); }
-    .cmd-text { font-size: 12.5px; font-weight: 600; color: #fff; line-height: 1.3; }
+    .cmd-text { font-size: 12px; font-weight: 600; color: #fff; line-height: 1.28; }
 
     /* Ready Strip */
     #ready-strip {
@@ -199,22 +200,22 @@
     /* Bottom Guardians + Shard Meter */
     #guardian-bar {
       position: fixed;
-      bottom: 10px;
+      bottom: 8px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: var(--panel-bg);
       border: 1px solid var(--border);
       backdrop-filter: blur(8px);
-      padding: 7px 11px;
-      border-radius: 16px;
+      padding: 6px 10px;
+      border-radius: 15px;
       z-index: 12;
       max-width: 96vw;
     }
 
-    .meter-wrap { width: 86px; }
+    .meter-wrap { width: 82px; }
     .charge-track {
       width: 100%;
       height: 7px;
@@ -252,7 +253,7 @@
       transition: all 0.2s ease;
     }
 
-    .g-btn img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+    .g-btn img { width: 23px; height: 23px; border-radius: 50%; object-fit: cover; }
     .g-btn.ready { opacity: 1; color: #fff; animation: pulseGlow 1.1s infinite alternate; }
     .g-btn.mod1.ready { border-color: var(--gold); box-shadow: 0 0 14px rgba(255, 207, 72, 0.55); }
     .g-btn.mod2.ready { border-color: var(--crimson); box-shadow: 0 0 14px rgba(255, 59, 107, 0.55); }
@@ -287,7 +288,6 @@
       overflow-y: auto;
     }
 
-    /* Full-Screen Animated Death / Victory Cards */
     .death-card {
       max-width: 780px;
       border-width: 2px;
@@ -367,7 +367,6 @@
 
     .sub { margin: 0 0 13px; color: var(--muted); font-size: 13px; line-height: 1.45; }
 
-    /* Armory Intro */
     .armory-logos { display: flex; justify-content: center; gap: 24px; margin: 12px 0; }
     .armory-badge { display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: 0.25; transform: scale(0.9); transition: all 0.45s ease; }
     .armory-badge.active { opacity: 1; transform: scale(1.05); }
@@ -387,7 +386,6 @@
 
     .briefing-box img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex-shrink: 0; }
 
-    /* Mode Selector */
     .mode-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 9px; margin-bottom: 12px; }
     .mode-btn {
       background: rgba(255,255,255,0.04);
@@ -432,7 +430,6 @@
     }
     .story-text { font-size: 12px; color: #e9efff; line-height: 1.4; }
 
-    /* Permanent Upgrade Cards */
     .upgrade-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; margin: 14px 0 18px; }
     .upg-card {
       background: rgba(255,255,255,0.05);
@@ -447,7 +444,6 @@
     .upg-title { font-size: 14px; font-weight: 800; margin-bottom: 5px; }
     .upg-desc { font-size: 12px; color: var(--muted); line-height: 1.35; }
 
-    /* Scoreboard Table */
     .board-table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 12.5px; }
     .board-table th, .board-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; }
     .board-table th { color: var(--muted); font-size: 10.5px; text-transform: uppercase; }
@@ -462,7 +458,6 @@
       font-size: 12px;
     }
 
-    /* Pause Menu Grid */
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 14px 0; }
 
     .actions { display: flex; flex-wrap: wrap; gap: 9px; justify-content: flex-end; }
@@ -513,11 +508,12 @@
     .stat-box .big { font-size: 18px; font-weight: 800; color: var(--gold); }
 
     @media (max-width: 600px) {
-      .hud-box { padding: 5px 7px; gap: 6px; }
-      .hud-val { font-size: 12px; }
-      .meter-wrap { width: 58px; }
-      .g-btn { padding: 4px 6px; font-size: 10px; }
-      .g-btn img { width: 20px; height: 20px; }
+      .hud-box { padding: 4px 6px; gap: 5px; }
+      .hud-val { font-size: 11px; }
+      .hud-title { font-size: 8px; }
+      .meter-wrap { width: 54px; }
+      .g-btn { padding: 4px 5px; font-size: 9.5px; }
+      .g-btn img { width: 19px; height: 19px; }
       .roster-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -532,7 +528,7 @@
         <div class="hearts" id="hp-hearts">❤️❤️❤️</div>
         <div>
           <div class="hud-title" id="hud-rank">Cadet</div>
-          <div class="hud-val" id="hud-pilot" style="font-size:11.5px;color:#fff;">GabuP</div>
+          <div class="hud-val" id="hud-pilot" style="font-size:11px;color:#fff;">GabuP</div>
         </div>
       </div>
 
@@ -542,7 +538,7 @@
           <div class="hud-val" id="hud-wave" style="color:var(--purple);">1 / 20</div>
         </div>
         <div>
-          <div class="hud-title">To Beat</div>
+          <div class="hud-title">Best</div>
           <div class="hud-val" id="hud-target" style="color:var(--gold);">5,000</div>
         </div>
       </div>
@@ -552,7 +548,7 @@
           <div class="hud-title">Score</div>
           <div class="hud-val" id="hud-score">0</div>
         </div>
-        <button class="secondary" id="btn-pause-menu" style="padding:6px 10px;font-size:11.5px;">⏸ MENU</button>
+        <button class="secondary" id="btn-pause-menu" style="padding:5px 8px;font-size:11px;">⏸ MENU</button>
       </div>
     </div>
 
@@ -560,7 +556,7 @@
     <div id="sub-hud">
       <div class="pill-group" id="perm-pills">
         <span class="s-pill">FIRE PWR LV1</span>
-        <span class="s-pill token">TOKENS: 0 (0/3 USED)</span>
+        <span class="s-pill token">TOKENS: 0 (0/3)</span>
       </div>
       <div class="pill-group" id="temp-pills"></div>
     </div>
@@ -578,7 +574,7 @@
     <div id="ready-strip" class="hidden">
       <div class="cmd-role" id="ready-mode-tag">NORMAL CAMPAIGN • 20 LEVELS</div>
       <div style="font-size:19px;font-weight:900;margin:4px 0;" id="ready-title">ARMING STARFIGHTER...</div>
-      <div class="sub" style="margin-bottom:12px;">Launching in <strong id="ready-count">3</strong>s — Bosses grant Retry Tokens; 10 Shards cycle Missiles, Nova Blast &amp; Rail Laser!</div>
+      <div class="sub" style="margin-bottom:12px;">Launching in <strong id="ready-count">3</strong>s — Drag or use WASD/Arrows to move freely in the combat zone!</div>
       <button class="primary" id="btn-start-now">START NOW</button>
     </div>
 
@@ -749,7 +745,6 @@
       <div class="cmd-role" id="go-badge">MISSION REPORT</div>
       <h1 id="go-title">MISSION COMPLETE</h1>
 
-      <!-- Commander Callout / Roast Box (Shown in Hard/Death/Endless or Abort) -->
       <div class="roast-box hidden" id="go-roast-box">
         <img src="assets/ramz000.png" alt="Ramz" />
         <div>
@@ -758,7 +753,6 @@
         </div>
       </div>
 
-      <!-- Commander Motivation / Respect Box -->
       <div class="hype-box" id="go-hype-box">
         <img id="go-hype-img" src="assets/jerad0.png" alt="Jerad" />
         <div>
@@ -769,7 +763,6 @@
         </div>
       </div>
 
-      <!-- Boss-Earned Retry Token & Burn Warning Box -->
       <div class="token-warning-box" id="go-token-warning">
         Boss Retry Tokens: <strong>0</strong> available • Breaks Used: <strong>0 / 3</strong>
       </div>
@@ -982,10 +975,31 @@
       return "Cadet";
     }
 
-    // --- Dynamic Resolution Canvas ---
+    // --- Dynamic Resolution Canvas + Safe Playfield Bounds ---
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
     let width = 0, height = 0;
+
+    function getSafePlayBounds() {
+      const barEl = document.getElementById("guardian-bar");
+      const barH = barEl ? barEl.offsetHeight : 64;
+      // Strict floor above bottom Guardian Bar so ship, shield & flames never overlap it
+      const maxSafeY = Math.max(220, height - barH - 64);
+      // Strict ceiling below top HUD & pills so ship never overlaps HUD
+      const minSafeY = Math.min(maxSafeY - 60, 125);
+      return {
+        minX: 38,
+        maxX: Math.max(76, width - 38),
+        minY: minSafeY,
+        maxY: maxSafeY
+      };
+    }
+
+    function clampPlayerToSafeZone(p) {
+      const b = getSafePlayBounds();
+      p.x = Math.max(b.minX, Math.min(b.maxX, p.x));
+      p.y = Math.max(b.minY, Math.min(b.maxY, p.y));
+    }
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -994,9 +1008,13 @@
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (state && state.player) {
+        clampPlayerToSafeZone(state.player);
+        state.player.targetX = state.player.x;
+        state.player.targetY = state.player.y;
+      }
     }
     window.addEventListener("resize", resize);
-    resize();
 
     let selectedPilot = PILOTS[0];
     let selectedMode = "normal";
@@ -1009,7 +1027,7 @@
     let rivalNotified = false;
 
     const MAX_BREAKS = 3;
-    const BURN_SCHEDULE = [0.20, 0.30, 0.40]; // 1st burn = 20%, 2nd = 30%, 3rd = 40%
+    const BURN_SCHEDULE = [0.20, 0.30, 0.40];
 
     const state = {
       score: 0,
@@ -1017,7 +1035,6 @@
       waveKills: 0,
       waveTarget: 9,
       bossesDefeated: 0,
-      // Cumulative Boss-Earned Retry Tokens (max 3 total breaks per run)
       retryTokens: 0,
       breaksUsed: 0,
       combo: 0,
@@ -1056,7 +1073,7 @@
         wingDrones: false,
         guardianChargeScale: 1
       },
-      player: { x: 0, y: 0, vx: 0, r: 25, hp: 3, maxHp: 3, shield: false, invuln: 0, nearMissCd: 0 },
+      player: { x: 0, y: 0, targetX: 0, targetY: 0, vx: 0, r: 25, hp: 3, maxHp: 3, shield: false, invuln: 0, nearMissCd: 0 },
       bullets: [],
       missiles: [],
       enemyBullets: [],
@@ -1067,6 +1084,8 @@
       particles: [],
       stars: []
     };
+
+    resize();
 
     for (let i = 0; i < 85; i++) {
       state.stars.push({
@@ -1083,17 +1102,9 @@
       return list[Math.floor(Math.random() * list.length)];
     }
 
-    function getNextBurnRate() {
-      return BURN_SCHEDULE[state.breaksUsed] ?? 0.40;
-    }
-
-    function getBurnAmount() {
-      return Math.floor(state.score * getNextBurnRate());
-    }
-
-    function canUseBurnRetry() {
-      return state.retryTokens > 0 && state.breaksUsed < MAX_BREAKS;
-    }
+    function getNextBurnRate() { return BURN_SCHEDULE[state.breaksUsed] ?? 0.40; }
+    function getBurnAmount() { return Math.floor(state.score * getNextBurnRate()); }
+    function canUseBurnRetry() { return state.retryTokens > 0 && state.breaksUsed < MAX_BREAKS; }
 
     function addFloatingText(x, y, text, color = "#ffcf48") {
       state.floatingTexts.push({ x, y, text, color, life: 1.0 });
@@ -1102,21 +1113,21 @@
     function updatePills() {
       const u = state.upgrades;
       const perm = [
-        `<span class="s-pill">FIRE PWR LV${u.firePowerLevel}</span>`,
+        `<span class="s-pill">PWR LV${u.firePowerLevel}</span>`,
         `<span class="s-pill">RATE LV${u.fireRateLevel}</span>`,
-        `<span class="s-pill token">RETRY TOKENS: ${state.retryTokens} (${state.breaksUsed}/${MAX_BREAKS} USED)</span>`
+        `<span class="s-pill token">TOKENS: ${state.retryTokens} (${state.breaksUsed}/${MAX_BREAKS})</span>`
       ];
       if (u.wingDrones) perm.push(`<span class="s-pill">DRONES</span>`);
-      if (state.combo >= 3) perm.push(`<span class="s-pill combo">🔥 ${state.combo}x STREAK</span>`);
+      if (state.combo >= 3) perm.push(`<span class="s-pill combo">🔥 ${state.combo}x</span>`);
       document.getElementById("perm-pills").innerHTML = perm.join("");
 
       const temp = [];
-      if (state.bonusStageTimer > 0) temp.push(`<span class="s-pill bonus">⭐ BONUS RUSH ${Math.ceil(state.bonusStageTimer)}s</span>`);
+      if (state.bonusStageTimer > 0) temp.push(`<span class="s-pill bonus">⭐ BONUS ${Math.ceil(state.bonusStageTimer)}s</span>`);
       if (state.tempMissileTimer > 0) temp.push(`<span class="s-pill temp">🚀 MISSILES ${Math.ceil(state.tempMissileTimer)}s</span>`);
-      if (state.tempNovaTimer > 0) temp.push(`<span class="s-pill temp">💥 NOVA BLAST ${Math.ceil(state.tempNovaTimer)}s</span>`);
-      if (state.tempLaserTimer > 0) temp.push(`<span class="s-pill temp">⚡ RAIL LASER ${Math.ceil(state.tempLaserTimer)}s</span>`);
+      if (state.tempNovaTimer > 0) temp.push(`<span class="s-pill temp">💥 NOVA ${Math.ceil(state.tempNovaTimer)}s</span>`);
+      if (state.tempLaserTimer > 0) temp.push(`<span class="s-pill temp">⚡ LASER ${Math.ceil(state.tempLaserTimer)}s</span>`);
       if (state.tripleLaserTimer > 0) temp.push(`<span class="s-pill temp">✦ TRIPLE ${Math.ceil(state.tripleLaserTimer)}s</span>`);
-      if (state.multTimer > 0) temp.push(`<span class="s-pill temp">2X SCORE ${Math.ceil(state.multTimer)}s</span>`);
+      if (state.multTimer > 0) temp.push(`<span class="s-pill temp">2X ${Math.ceil(state.multTimer)}s</span>`);
       document.getElementById("temp-pills").innerHTML = temp.join("");
     }
 
@@ -1297,7 +1308,15 @@
         guardianChargeScale: 1
       };
       const startHp = selectedMode === "death" ? 2 : 3;
-      state.player = { x: width / 2, y: height - 105, vx: 0, r: 25, hp: startHp, maxHp: startHp, shield: false, invuln: 0, nearMissCd: 0 };
+      const bounds = getSafePlayBounds();
+      const startX = width / 2;
+      const startY = bounds.maxY;
+      state.player = {
+        x: startX, y: startY,
+        targetX: startX, targetY: startY,
+        vx: 0, r: 25, hp: startHp, maxHp: startHp,
+        shield: false, invuln: 0, nearMissCd: 0
+      };
       state.bullets = [];
       state.missiles = [];
       state.enemyBullets = [];
@@ -1309,7 +1328,6 @@
       updateHUD();
     }
 
-    // Resume from Burn-Points Checkpoint while keeping Wave & Permanent Upgrades
     function executeBurnRetry() {
       if (!canUseBurnRetry()) return;
       const pct = getNextBurnRate();
@@ -1328,6 +1346,12 @@
       state.player.shield = true;
       state.player.invuln = 2.0;
       state.combo = 0;
+
+      const bounds = getSafePlayBounds();
+      state.player.x = width / 2;
+      state.player.y = bounds.maxY;
+      state.player.targetX = state.player.x;
+      state.player.targetY = state.player.y;
 
       document.getElementById("gameover-overlay").classList.add("hidden");
       gameRunning = true;
@@ -1372,7 +1396,6 @@
       }
     }
 
-    // --- 10 Shards = Guaranteed Rotating Cycle (Missiles -> Nova Blast -> Rail Laser, 14s) ---
     function triggerRandomShardPower() {
       state.shards = 0;
       const choice = state.shardCycleIdx % 3;
@@ -1394,7 +1417,6 @@
       updateHUD();
     }
 
-    // --- Permanent Ship Upgrades Only ---
     function openUpgradeModal() {
       isPaused = true;
       const u = state.upgrades;
@@ -1478,7 +1500,7 @@
         name: spec.name,
         x: width / 2,
         y: -90,
-        targetY: 124,
+        targetY: 136,
         vx: (levelNum === 5 ? 2.8 : 2.0) * diffMult,
         vy: 2.5,
         r: radiusMap[levelNum] || 50,
@@ -1492,7 +1514,6 @@
       showBanner("ramz", `CAPITAL SHIP ENGAGED: ${spec.name}`, `Signature Weapon: ${spec.power}`, "alert");
     }
 
-    // --- Step 1 of Boss Death: 2.2s Dramatic Takedown + Carry-Forward Retry Token ---
     function startBossDeathSequence(en) {
       state.bossesDefeated += 1;
       if (state.breaksUsed + state.retryTokens < MAX_BREAKS) {
@@ -1519,7 +1540,6 @@
       );
     }
 
-    // --- Step 2 of Boss Death: 6.5s Bonus Points Stage ---
     function startBonusStage() {
       state.bossDying = null;
       state.bonusStageTimer = 6.5;
@@ -1739,7 +1759,7 @@
       updateHUD();
     }
 
-    // --- Input & Menu Wiring ---
+    // --- Smooth Free 2D Touch / Pointer & Keyboard Controls ---
     const keys = {};
     window.addEventListener("keydown", e => {
       keys[e.key.toLowerCase()] = true;
@@ -1750,16 +1770,37 @@
     });
     window.addEventListener("keyup", e => { keys[e.key.toLowerCase()] = false; });
 
-    let pointerActive = false, lastPointerX = 0;
-    canvas.addEventListener("pointerdown", e => { pointerActive = true; lastPointerX = e.clientX; });
-    canvas.addEventListener("pointermove", e => {
-      if (!pointerActive || !gameRunning || isPaused || state.playerDyingTimer > 0) return;
-      const dx = e.clientX - lastPointerX;
-      lastPointerX = e.clientX;
-      state.player.vx = dx * 0.35;
-      state.player.x = Math.max(36, Math.min(width - 36, state.player.x + dx));
+    let activePointerId = null;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
+
+    canvas.addEventListener("pointerdown", e => {
+      if (activePointerId !== null) return;
+      activePointerId = e.pointerId;
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      // Relative finger offset so touching anywhere doesn't teleport/jump the ship
+      dragOffsetX = state.player.x - e.clientX;
+      dragOffsetY = state.player.y - e.clientY;
+      state.player.targetX = state.player.x;
+      state.player.targetY = state.player.y;
     });
-    window.addEventListener("pointerup", () => { pointerActive = false; state.player.vx = 0; });
+
+    canvas.addEventListener("pointermove", e => {
+      if (e.pointerId !== activePointerId || !gameRunning || isPaused || state.playerDyingTimer > 0) return;
+      const bounds = getSafePlayBounds();
+      const rawTargetX = e.clientX + dragOffsetX;
+      const rawTargetY = e.clientY + dragOffsetY;
+      state.player.targetX = Math.max(bounds.minX, Math.min(bounds.maxX, rawTargetX));
+      state.player.targetY = Math.max(bounds.minY, Math.min(bounds.maxY, rawTargetY));
+    });
+
+    function releasePointer(e) {
+      if (e.pointerId !== activePointerId) return;
+      activePointerId = null;
+      state.player.vx = 0;
+    }
+    canvas.addEventListener("pointerup", releasePointer);
+    canvas.addEventListener("pointercancel", releasePointer);
 
     function togglePauseMenu() {
       if (!gameRunning || state.playerDyingTimer > 0) return;
@@ -2069,13 +2110,33 @@
         }
 
         const p = state.player;
-        const speed = 365;
-        let moveDir = 0;
-        if (keys["arrowleft"] || keys["a"]) { p.x -= speed * dt; moveDir = -1; }
-        if (keys["arrowright"] || keys["d"]) { p.x += speed * dt; moveDir = 1; }
-        if (!pointerActive) p.vx = moveDir * 4;
-        p.x = Math.max(36, Math.min(width - 36, p.x));
-        p.y = height - (width < 600 ? 104 : 94);
+        const bounds = getSafePlayBounds();
+        const keySpeed = 360;
+
+        if (activePointerId !== null) {
+          // Smooth clamped interpolation toward touch target (prevents jitter/speed spikes)
+          const stepX = (p.targetX - p.x) * Math.min(1, dt * 22);
+          const stepY = (p.targetY - p.y) * Math.min(1, dt * 22);
+          const maxStep = 620 * dt;
+          p.x += Math.max(-maxStep, Math.min(maxStep, stepX));
+          p.y += Math.max(-maxStep, Math.min(maxStep, stepY));
+          p.vx = stepX * 0.45;
+        } else {
+          // Free 2D keyboard movement (WASD + Arrow Keys)
+          let moveX = 0, moveY = 0;
+          if (keys["arrowleft"] || keys["a"]) moveX -= 1;
+          if (keys["arrowright"] || keys["d"]) moveX += 1;
+          if (keys["arrowup"] || keys["w"]) moveY -= 1;
+          if (keys["arrowdown"] || keys["s"]) moveY += 1;
+          p.x += moveX * keySpeed * dt;
+          p.y += moveY * keySpeed * dt;
+          p.vx = moveX * 4;
+          p.targetX = p.x;
+          p.targetY = p.y;
+        }
+
+        // Strict Floor & Ceiling Enforcement (Never drops below Guardian Bar)
+        clampPlayerToSafeZone(p);
 
         if (p.invuln > 0) p.invuln -= dt;
         if (p.nearMissCd > 0) p.nearMissCd -= dt;
@@ -2787,6 +2848,20 @@
       state.stars.forEach(s => {
         ctx.beginPath(); ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2); ctx.fill();
       });
+
+      // Subtle Safe Floor Line Indicator so player sees the lower combat boundary clearly
+      if (gameRunning && !isPaused) {
+        const b = getSafePlayBounds();
+        ctx.save();
+        ctx.strokeStyle = "rgba(56, 232, 255, 0.14)";
+        ctx.setLineDash([6, 8]);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(20, b.maxY + 34);
+        ctx.lineTo(width - 20, b.maxY + 34);
+        ctx.stroke();
+        ctx.restore();
+      }
 
       state.shockRings.forEach(sr => {
         ctx.save();
