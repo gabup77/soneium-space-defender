@@ -557,7 +557,7 @@
         </div>
         <div>
           <div class="hud-title">Best</div>
-          <div class="hud-val" id="hud-target" style="color:var(--gold);">5,000</div>
+          <div class="hud-val" id="hud-target" style="color:var(--gold);">0</div>
         </div>
       </div>
 
@@ -570,7 +570,7 @@
       </div>
     </div>
 
-    <!-- Ship Stats, Retry Tokens, Combo & Temporary Shard Power Strip -->
+    <!-- Ship Stats, Retry Tokens, Combo & Temporary Power Strip -->
     <div id="sub-hud">
       <div class="pill-group" id="perm-pills">
         <span class="s-pill">PWR LV1</span>
@@ -592,7 +592,7 @@
     <div id="ready-strip" class="hidden">
       <div class="cmd-role" id="ready-mode-tag">NORMAL CAMPAIGN • 20 LEVELS</div>
       <div style="font-size:19px;font-weight:900;margin:4px 0;" id="ready-title">ARMING STARFIGHTER...</div>
-      <div class="sub" style="margin-bottom:12px;">Launching in <strong id="ready-count">3</strong>s — Smooth touch drag or WASD/Arrows in the safe zone!</div>
+      <div class="sub" style="margin-bottom:12px;">Launching in <strong id="ready-count">3</strong>s — Drag 1:1 or use WASD/Arrows in the safe combat zone!</div>
       <button class="primary" id="btn-start-now">START NOW</button>
     </div>
 
@@ -737,7 +737,7 @@
     <div class="card">
       <div class="cmd-role">STARSQUAD HALL OF FAME</div>
       <h1>LIVE &amp; CUSTOM SCOREBOARD</h1>
-      <p class="sub" id="board-top-callout">Top Record to Beat: 5,000 pts — edit custom rival/crew scores below or beat them live!</p>
+      <p class="sub" id="board-top-callout">Top Record: 0 pts — play to set your mark or enter custom crew scores below!</p>
 
       <table class="board-table">
         <thead>
@@ -751,7 +751,7 @@
       </table>
 
       <div class="actions">
-        <button class="secondary" id="btn-reset-board">RESET DEFAULT SCORES</button>
+        <button class="secondary" id="btn-reset-board">RESET ALL SCORES TO 0</button>
         <button class="primary" id="btn-close-board">DONE</button>
       </div>
     </div>
@@ -791,8 +791,8 @@
           <div class="big" id="go-score">0</div>
         </div>
         <div class="stat-box">
-          <div class="hud-title">Record To Beat</div>
-          <div class="big" id="go-best" style="color:var(--cyan);">5,000</div>
+          <div class="hud-title">Top Record</div>
+          <div class="big" id="go-best" style="color:var(--cyan);">0</div>
         </div>
         <div class="stat-box">
           <div class="hud-title">Stage / Bosses</div>
@@ -810,16 +810,16 @@
   </div>
 
   <script>
-    // --- Roster & Assets ---
+    // --- Roster & Assets (Fresh 0 Starting Scores for New Players) ---
     const PILOTS = [
-      { id: "gabup", name: "GabuP", handle: "@gabup77", role: "Soneium Ambassador", src: "assets/@gabup77 (2).png", accent: "#38e8ff", defaultScore: 5000 },
-      { id: "sanzora", name: "Sanzora", handle: "@0xSanzora", role: "StarSquad OG", src: "assets/Sanzora.png", accent: "#ff4d6d", defaultScore: 4400 },
-      { id: "dinuka", name: "Dinuka", handle: "@DinukaShanal", role: "StarSquad OG", src: "assets/Dinuka.png", accent: "#4ade80", defaultScore: 4100 },
-      { id: "qlue", name: "qlue", handle: "@0xqlueid", role: "StarSquad OG", src: "assets/Qlue.png", accent: "#e2e8f0", defaultScore: 3800 },
-      { id: "tgsparkx", name: "TGsparkx", handle: "@beast84753", role: "StarSquad OG", src: "assets/TGsparksx.png", accent: "#c084fc", defaultScore: 3500 },
-      { id: "kingdar", name: "Kingdar", handle: "@ManaDar7", role: "StarSquad OG", src: "assets/Kingdar.png", accent: "#60a5fa", defaultScore: 3200 },
-      { id: "oxlady", name: "OxLady", handle: "@0x_lady", role: "StarSquad OG", src: "assets/Zarisha.png", accent: "#f472b6", defaultScore: 2900 },
-      { id: "puppet", name: "PUPPET", handle: "@puppet0582", role: "StarSquad OG", src: "assets/Puppet.png", accent: "#fbbf24", defaultScore: 2600 }
+      { id: "gabup", name: "GabuP", handle: "@gabup77", role: "Soneium Ambassador", src: "assets/@gabup77 (2).png", accent: "#38e8ff", defaultScore: 0 },
+      { id: "sanzora", name: "Sanzora", handle: "@0xSanzora", role: "StarSquad OG", src: "assets/Sanzora.png", accent: "#ff4d6d", defaultScore: 0 },
+      { id: "dinuka", name: "Dinuka", handle: "@DinukaShanal", role: "StarSquad OG", src: "assets/Dinuka.png", accent: "#4ade80", defaultScore: 0 },
+      { id: "qlue", name: "qlue", handle: "@0xqlueid", role: "StarSquad OG", src: "assets/Qlue.png", accent: "#e2e8f0", defaultScore: 0 },
+      { id: "tgsparkx", name: "TGsparkx", handle: "@beast84753", role: "StarSquad OG", src: "assets/TGsparksx.png", accent: "#c084fc", defaultScore: 0 },
+      { id: "kingdar", name: "Kingdar", handle: "@ManaDar7", role: "StarSquad OG", src: "assets/Kingdar.png", accent: "#60a5fa", defaultScore: 0 },
+      { id: "oxlady", name: "OxLady", handle: "@0x_lady", role: "StarSquad OG", src: "assets/Zarisha.png", accent: "#f472b6", defaultScore: 0 },
+      { id: "puppet", name: "PUPPET", handle: "@puppet0582", role: "StarSquad OG", src: "assets/Puppet.png", accent: "#fbbf24", defaultScore: 0 }
     ];
 
     const STRUGGLE_STORIES = {
@@ -860,7 +860,7 @@
 
     const ARMORY_BRIEFINGS = [
       { cmd: "ramz", role: "Commander Ramz • Soneium & Startale Vision", text: "\"We aren't here for short-lived noise. Soneium and Startale are built for scale, speed, and real builders—suit up and own the sector.\"" },
-      { cmd: "jerad", role: "Commander Jerad • Boss Retry Tokens & Shard Powers", text: "\"Defeating bosses stacks Retry Tokens (up to 3) so you can burn points (20%→30%→40%) to keep progress. 10 Shards cycle Missiles, Nova Blast & Rail Laser!\"" },
+      { cmd: "jerad", role: "Commander Jerad • Boss Retry Tokens & Combat Drops", text: "\"Bosses drop temporary combat boosts at 75%, 50% & 25% HP, plus Retry Tokens on defeat! 10 Shards cycle Missiles, Nova Blast & Rail Laser!\"" },
       { cmd: "ramz", role: "Commander Ramz • 4-Sector Campaign Ladder", text: "\"Battle through 4 Sectors (20 Levels) to unlock Hard Mode, then conquer Hard to face Death Mode!\"" }
     ];
 
@@ -948,8 +948,8 @@
       } catch (_) {}
     }
 
-    // --- Persistence ---
-    const BOARD_KEY = "soneium_pilot_board_v2";
+    // --- Persistence (v3 starts all pilots at 0) ---
+    const BOARD_KEY = "soneium_pilot_board_v3";
     const SAVE_KEY = "soneium_saved_run_v2";
     const UNLOCK_KEY = "soneium_mode_unlocks_v1";
 
@@ -959,7 +959,7 @@
         if (raw) return JSON.parse(raw);
       } catch (_) {}
       const init = {};
-      PILOTS.forEach(p => { init[p.id] = p.defaultScore; });
+      PILOTS.forEach(p => { init[p.id] = 0; });
       return init;
     }
 
@@ -980,7 +980,7 @@
       let bestId = PILOTS[0].id, maxVal = 0;
       PILOTS.forEach(p => {
         const val = Number(pilotScores[p.id] || 0);
-        if (val >= maxVal) { maxVal = val; bestId = p.id; }
+        if (val > maxVal) { maxVal = val; bestId = p.id; }
       });
       return { score: maxVal, pilot: PILOTS.find(p => p.id === bestId) || PILOTS[0] };
     }
@@ -1037,11 +1037,7 @@
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (state && state.player) {
-        clampPlayerToSafeZone(state.player);
-        state.player.targetX = state.player.x;
-        state.player.targetY = state.player.y;
-      }
+      if (state && state.player) clampPlayerToSafeZone(state.player);
     }
     window.addEventListener("resize", resize);
 
@@ -1081,6 +1077,7 @@
       multTimer: 0,
       guardianCharge: 0,
       tripleLaserTimer: 0,
+      overdriveTimer: 0,
       tempMissileTimer: 0,
       tempNovaTimer: 0,
       tempLaserTimer: 0,
@@ -1110,7 +1107,7 @@
         wingDrones: false,
         guardianChargeScale: 1
       },
-      player: { x: 0, y: 0, targetX: 0, targetY: 0, vx: 0, r: 25, hp: 3, maxHp: 3, shield: false, invuln: 0, nearMissCd: 0 },
+      player: { x: 0, y: 0, vx: 0, r: 25, hp: 3, maxHp: 3, shield: false, invuln: 0, nearMissCd: 0 },
       bullets: [],
       missiles: [],
       enemyBullets: [],
@@ -1118,6 +1115,7 @@
       powerups: [],
       shardDrops: [],
       bonusDrops: [],
+      bossBoostDrops: [],
       particles: [],
       stars: []
     };
@@ -1160,9 +1158,10 @@
 
       const temp = [];
       if (state.bonusStageTimer > 0) temp.push(`<span class="s-pill bonus">⭐ BONUS ${Math.ceil(state.bonusStageTimer)}s</span>`);
+      if (state.overdriveTimer > 0) temp.push(`<span class="s-pill temp">⚡ OVERDRIVE ${Math.ceil(state.overdriveTimer)}s</span>`);
       if (state.tempMissileTimer > 0) temp.push(`<span class="s-pill temp">🚀 MISSILES ${Math.ceil(state.tempMissileTimer)}s</span>`);
       if (state.tempNovaTimer > 0) temp.push(`<span class="s-pill temp">💥 NOVA ${Math.ceil(state.tempNovaTimer)}s</span>`);
-      if (state.tempLaserTimer > 0) temp.push(`<span class="s-pill temp">⚡ LASER ${Math.ceil(state.tempLaserTimer)}s</span>`);
+      if (state.tempLaserTimer > 0) temp.push(`<span class="s-pill temp">🔦 RAIL ${Math.ceil(state.tempLaserTimer)}s</span>`);
       if (state.tripleLaserTimer > 0) temp.push(`<span class="s-pill temp">✦ TRIPLE ${Math.ceil(state.tripleLaserTimer)}s</span>`);
       if (state.multTimer > 0) temp.push(`<span class="s-pill temp">2X ${Math.ceil(state.multTimer)}s</span>`);
       document.getElementById("temp-pills").innerHTML = temp.join("");
@@ -1279,7 +1278,9 @@
       const sorted = [...PILOTS].sort((a, b) => (pilotScores[b.id] || 0) - (pilotScores[a.id] || 0));
       const top = getTopRecord();
       document.getElementById("board-top-callout").textContent =
-        `Current Record to Beat: ${top.score.toLocaleString()} pts by ${top.pilot.name} (${top.pilot.handle})`;
+        top.score > 0
+          ? `Current Top Record: ${top.score.toLocaleString()} pts by ${top.pilot.name} (${top.pilot.handle})`
+          : "All pilots start at 0 pts — play to set the first record or edit custom scores below!";
 
       sorted.forEach(p => {
         const tr = document.createElement("tr");
@@ -1321,6 +1322,7 @@
       state.multTimer = 0;
       state.guardianCharge = 0;
       state.tripleLaserTimer = 0;
+      state.overdriveTimer = 0;
       state.tempMissileTimer = 0;
       state.tempNovaTimer = 0;
       state.tempLaserTimer = 0;
@@ -1352,11 +1354,8 @@
       };
       const startHp = selectedMode === "death" ? 2 : 3;
       const bounds = getSafePlayBounds();
-      const startX = width / 2;
-      const startY = bounds.maxY;
       state.player = {
-        x: startX, y: startY,
-        targetX: startX, targetY: startY,
+        x: width / 2, y: bounds.maxY,
         vx: 0, r: 25, hp: startHp, maxHp: startHp,
         shield: false, invuln: 0, nearMissCd: 0
       };
@@ -1367,6 +1366,7 @@
       state.powerups = [];
       state.shardDrops = [];
       state.bonusDrops = [];
+      state.bossBoostDrops = [];
       state.particles = [];
       updateHUD();
     }
@@ -1393,8 +1393,6 @@
       const bounds = getSafePlayBounds();
       state.player.x = width / 2;
       state.player.y = bounds.maxY;
-      state.player.targetX = state.player.x;
-      state.player.targetY = state.player.y;
 
       document.getElementById("gameover-overlay").classList.add("hidden");
       gameRunning = true;
@@ -1436,7 +1434,7 @@
       if (selectedMode === "hard" || selectedMode === "death") {
         triggerCommanderRoastAndHype(`${selectedMode.toUpperCase()} SECTOR 1`);
       } else {
-        showBanner("ramz", "Ramz • Sector 1 Live", `${selectedPilot.name} launched—clear waves, defeat bosses for Retry Tokens & grab 10 Shards!`, "normal", true);
+        showBanner("ramz", "Ramz • Sector 1 Live", `${selectedPilot.name} launched—clear waves, damage bosses for combat boosts & grab 10 Shards!`, "normal", true);
       }
     }
 
@@ -1456,9 +1454,19 @@
         showBanner("ramz", "💥 NOVA BLAST CANNON (14s)", "Explosive AoE plasma shells active!", "normal", true);
       } else {
         state.tempLaserTimer = 14.0;
-        showBanner("jerad", "⚡ RAIL LASER BEAM (14s)", "Piercing vertical laser beam active!", "normal", true);
+        showBanner("jerad", "🔦 RAIL LASER BEAM (14s)", "Piercing vertical laser beam active!", "normal", true);
       }
       updateHUD();
+    }
+
+    // --- Boss Damage Milestone Drops (75% / 50% / 25% HP) ---
+    function spawnBossMilestoneDrop(x, y, milestonePct) {
+      const kind = milestonePct === 75 ? "overdrive" : milestonePct === 50 ? "triple" : "shield_shards";
+      state.bossBoostDrops.push({
+        x, y, vy: 1.9, r: 15, kind
+      });
+      addFloatingText(x, y - 16, milestonePct === 75 ? "⚡ OVERDRIVE DROP!" : milestonePct === 50 ? "✦ TRIPLE LASER DROP!" : "🛡️ SHIELD + SHARDS!", "#ffcf48");
+      playTone(760, "triangle", 0.14, 0.06, 1080);
     }
 
     function openUpgradeModal() {
@@ -1538,6 +1546,7 @@
       if (shakeEnabled) state.screenShake = 8;
       const diffMult = selectedMode === "death" ? 1.45 : selectedMode === "hard" ? 1.22 : 1.0;
       const radiusMap = { 5: 44, 9: 48, 13: 50, 17: 52, 20: 56 };
+      const maxHp = Math.floor((95 + levelNum * 24) * diffMult);
       state.enemies.push({
         type: "boss",
         bossLevel: levelNum,
@@ -1548,12 +1557,15 @@
         vx: (levelNum === 5 ? 2.5 : 1.85) * diffMult * (isMobileView() ? 0.75 : 1),
         vy: 2.4,
         r: radiusMap[levelNum] || 48,
-        hp: Math.floor((95 + levelNum * 24) * diffMult),
-        maxHp: Math.floor((95 + levelNum * 24) * diffMult),
+        hp: maxHp,
+        maxHp,
         fireTimer: 1.25,
         specialTimer: 3.0,
         spiralAngle: 0,
-        enragedNotified: false
+        enragedNotified: false,
+        drop75: false,
+        drop50: false,
+        drop25: false
       });
       showBanner("ramz", `BOSS ENGAGED: ${spec.name}`, `Weapon: ${spec.power}`, "alert", true);
     }
@@ -1746,7 +1758,7 @@
           roastBox.classList.add("hidden");
           hypeImg.src = COMMANDERS.ramz.src;
           hypeRole.textContent = "Commander Ramz & Jerad • Motivation";
-          hypeText.textContent = `"Every great pilot takes heavy hits before breaking the top mark, ${selectedPilot.name}. Dust off your wings, hit Retry, and beat ${top.score.toLocaleString()} pts!"`;
+          hypeText.textContent = `"Every great pilot takes heavy hits before breaking the top mark, ${selectedPilot.name}. Dust off your wings, hit Retry, and push higher!"`;
           badgeEl.textContent = "HULL BREACHED • MISSION REPORT";
           titleEl.textContent = "SHIP DOWN — REGROUP";
         }
@@ -1810,7 +1822,7 @@
       updateHUD();
     }
 
-    // --- Sampling-Safe Smooth 2D Touch / Pointer & Keyboard Controls ---
+    // --- Direct 1:1 Touch / Pointer & Keyboard Controls (Zero Backlog, Spike-Clamped) ---
     const keys = {};
     window.addEventListener("keydown", e => {
       keys[e.key.toLowerCase()] = true;
@@ -1824,8 +1836,6 @@
     let activePointerId = null;
     let lastPointerX = 0;
     let lastPointerY = 0;
-    let pendingDeltaX = 0;
-    let pendingDeltaY = 0;
 
     canvas.addEventListener("pointerdown", e => {
       if (activePointerId !== null) return;
@@ -1833,28 +1843,28 @@
       try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
       lastPointerX = e.clientX;
       lastPointerY = e.clientY;
-      pendingDeltaX = 0;
-      pendingDeltaY = 0;
     });
 
     canvas.addEventListener("pointermove", e => {
       if (e.pointerId !== activePointerId || !gameRunning || isPaused || state.playerDyingTimer > 0) return;
-      const dx = e.clientX - lastPointerX;
-      const dy = e.clientY - lastPointerY;
+      const rawDx = e.clientX - lastPointerX;
+      const rawDy = e.clientY - lastPointerY;
       lastPointerX = e.clientX;
       lastPointerY = e.clientY;
 
-      // Filter high-rate touch micro-jitter (< 1.2px)
-      const sens = isMobileView() ? 0.58 : 1.0;
-      if (Math.abs(dx) >= 1.2) pendingDeltaX += dx * sens;
-      if (Math.abs(dy) >= 1.2) pendingDeltaY += dy * sens;
+      // Guard only against abnormal single-event sensor teleport spikes (> 120px)
+      const dx = Math.max(-120, Math.min(120, rawDx));
+      const dy = Math.max(-120, Math.min(120, rawDy));
+
+      state.player.x += dx;
+      state.player.y += dy;
+      state.player.vx = dx * 0.35;
+      clampPlayerToSafeZone(state.player);
     });
 
     function releasePointer(e) {
       if (e.pointerId !== activePointerId) return;
       activePointerId = null;
-      pendingDeltaX = 0;
-      pendingDeltaY = 0;
       state.player.vx = 0;
     }
     canvas.addEventListener("pointerup", releasePointer);
@@ -2007,7 +2017,7 @@
       if (boardReturnTarget === "hangar") renderHangar();
     };
     document.getElementById("btn-reset-board").onclick = () => {
-      PILOTS.forEach(p => { pilotScores[p.id] = p.defaultScore; });
+      PILOTS.forEach(p => { pilotScores[p.id] = 0; });
       saveBoard();
       renderScoreboard();
       updateHUD();
@@ -2071,6 +2081,7 @@
     function spawnExplosion(x, y, color, count = 12) {
       const sc = getEntityScale();
       for (let i = 0; i < count; i++) {
+        if (state.particles.length > 220) break;
         const ang = Math.random() * Math.PI * 2;
         const spd = (1 + Math.random() * 4.0) * Math.max(0.75, sc);
         state.particles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 0.35 + Math.random() * 0.3, color });
@@ -2177,19 +2188,9 @@
 
         const p = state.player;
         const pHitR = p.r * sc;
-        const keySpeed = isMobileView() ? 290 : 365;
+        const keySpeed = 365;
 
-        if (activePointerId !== null) {
-          // Sampling-rate independent smooth glide cap (prevents 120Hz speed surge)
-          const maxGlidePerFrame = (isMobileView() ? 380 : 520) * dt;
-          const stepX = Math.max(-maxGlidePerFrame, Math.min(maxGlidePerFrame, pendingDeltaX * 0.65));
-          const stepY = Math.max(-maxGlidePerFrame, Math.min(maxGlidePerFrame, pendingDeltaY * 0.65));
-          p.x += stepX;
-          p.y += stepY;
-          pendingDeltaX -= stepX;
-          pendingDeltaY -= stepY;
-          p.vx = stepX * 0.35;
-        } else {
+        if (activePointerId === null) {
           let moveX = 0, moveY = 0;
           if (keys["arrowleft"] || keys["a"]) moveX -= 1;
           if (keys["arrowright"] || keys["d"]) moveX += 1;
@@ -2198,6 +2199,9 @@
           p.x += moveX * keySpeed * dt;
           p.y += moveY * keySpeed * dt;
           p.vx = moveX * 4;
+        } else {
+          // Gently relax tilt angle when finger holds steady
+          p.vx *= 0.8;
         }
 
         clampPlayerToSafeZone(p);
@@ -2205,6 +2209,7 @@
         if (p.invuln > 0) p.invuln -= dt;
         if (p.nearMissCd > 0) p.nearMissCd -= dt;
         if (state.tripleLaserTimer > 0) state.tripleLaserTimer -= dt;
+        if (state.overdriveTimer > 0) state.overdriveTimer -= dt;
         if (state.tempMissileTimer > 0) state.tempMissileTimer -= dt;
         if (state.tempNovaTimer > 0) state.tempNovaTimer -= dt;
         if (state.tempLaserTimer > 0) state.tempLaserTimer -= dt;
@@ -2257,8 +2262,8 @@
         state.fireCooldown -= dt;
         if (state.fireCooldown <= 0) {
           firePlayerWeapons();
-          const rateBonus = (state.upgrades.fireRateLevel - 1) * 0.022;
-          state.fireCooldown = Math.max(0.09, 0.22 - rateBonus);
+          const rateBonus = (state.upgrades.fireRateLevel - 1) * 0.022 + (state.overdriveTimer > 0 ? 0.065 : 0);
+          state.fireCooldown = Math.max(0.075, 0.22 - rateBonus);
         }
 
         if (state.tempMissileTimer > 0) {
@@ -2372,6 +2377,21 @@
           if (en.rot !== undefined) en.rot += en.vRot;
 
           if (en.type === "boss") {
+            // Check Boss Damage Milestones (75%, 50%, 25% HP) for Temporary Combat Boost Orbs
+            const hpRatio = en.hp / en.maxHp;
+            if (!en.drop75 && hpRatio <= 0.75 && en.hp > 0) {
+              en.drop75 = true;
+              spawnBossMilestoneDrop(en.x, en.y + 20 * sc, 75);
+            }
+            if (!en.drop50 && hpRatio <= 0.50 && en.hp > 0) {
+              en.drop50 = true;
+              spawnBossMilestoneDrop(en.x, en.y + 20 * sc, 50);
+            }
+            if (!en.drop25 && hpRatio <= 0.25 && en.hp > 0) {
+              en.drop25 = true;
+              spawnBossMilestoneDrop(en.x, en.y + 20 * sc, 25);
+            }
+
             if (en.y < en.targetY) {
               en.y += en.vy;
             } else {
@@ -2544,6 +2564,36 @@
         state.enemies = state.enemies.filter(e => !e.dead);
         if (bossClearedNow) startBossDeathSequence(bossClearedNow);
 
+        // Boss Damage Milestone Combat Boost Drops
+        state.bossBoostDrops.forEach(bb => {
+          const dist = Math.hypot(p.x - bb.x, p.y - bb.y);
+          if (dist < 185 * Math.max(0.8, sc)) {
+            const dx = p.x - bb.x, dy = p.y - bb.y, d = dist || 1;
+            bb.x += (dx / d) * 5.0;
+            bb.y += (dy / d) * 5.0;
+          } else {
+            bb.y += bb.vy;
+          }
+          if (dist < bb.r * sc + pHitR + 6) {
+            bb.collected = true;
+            playTone(940, "triangle", 0.16, 0.07, 1260);
+            if (bb.kind === "overdrive") {
+              state.overdriveTimer = 8.0;
+              showBanner("ramz", "⚡ BOSS DROP: OVERDRIVE FIRE (8s)", "Rapid main cannon boost engaged!", "bonus", true);
+            } else if (bb.kind === "triple") {
+              state.tripleLaserTimer = 8.0;
+              showBanner("ramz", "✦ BOSS DROP: TRIPLE LASER (8s)", "3-way star-laser spread active!", "bonus", true);
+            } else {
+              p.shield = true;
+              state.shards += 3;
+              if (state.shards >= 10) triggerRandomShardPower();
+              showBanner("jerad", "🛡️ BOSS DROP: SHIELD +3 SHARDS", "Emergency shield online for the final push!", "bonus", true);
+            }
+            updateHUD();
+          }
+        });
+        state.bossBoostDrops = state.bossBoostDrops.filter(bb => !bb.collected && bb.y < height + 30);
+
         state.bonusDrops.forEach(bd => {
           const dist = Math.hypot(p.x - bd.x, p.y - bd.y);
           if (dist < 185 * Math.max(0.8, sc)) {
@@ -2675,7 +2725,7 @@
       [-12, 12].forEach(ex => {
         const grad = ctx.createLinearGradient(ex, p.r + 6, ex, p.r + 6 + flameH);
         grad.addColorStop(0, "#ffffff");
-        grad.addColorStop(0.35, "#38e8ff");
+        grad.addColorStop(0.35, state.overdriveTimer > 0 ? "#ffcf48" : "#38e8ff");
         grad.addColorStop(1, "rgba(184,107,255,0)");
         ctx.fillStyle = grad;
         ctx.beginPath();
@@ -2692,7 +2742,7 @@
       wingGrad.addColorStop(1, "#0b1124");
 
       ctx.fillStyle = wingGrad;
-      ctx.strokeStyle = selectedPilot.accent;
+      ctx.strokeStyle = state.overdriveTimer > 0 ? "#ffcf48" : selectedPilot.accent;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(0, -p.r - 22);
@@ -2998,6 +3048,23 @@
         ctx.restore();
       });
 
+      // Draw Boss Damage Milestone Boost Orbs
+      state.bossBoostDrops.forEach(bb => {
+        ctx.save();
+        ctx.translate(bb.x, bb.y);
+        ctx.scale(Math.max(0.75, sc), Math.max(0.75, sc));
+        ctx.fillStyle = bb.kind === "overdrive" ? "#ffcf48" : bb.kind === "triple" ? "#b86bff" : "#38e8ff";
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, 0, bb.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#060812";
+        ctx.font = "900 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(bb.kind === "overdrive" ? "⚡" : bb.kind === "triple" ? "✦" : "🛡", 0, 1);
+        ctx.restore();
+      });
+
       state.bonusDrops.forEach(bd => {
         ctx.save();
         ctx.translate(bd.x, bd.y);
@@ -3049,7 +3116,7 @@
           ctx.fillStyle = "#ffcf48";
           ctx.fillRect(b.x - 1.8 * sc, b.y - 6 * sc, 3.6 * sc, 12 * sc);
         } else {
-          ctx.fillStyle = "#38e8ff";
+          ctx.fillStyle = state.overdriveTimer > 0 ? "#ffcf48" : "#38e8ff";
           ctx.fillRect(b.x - 2 * sc, b.y - 8 * sc, 4 * sc, 16 * sc);
           ctx.fillStyle = "#ffffff";
           ctx.fillRect(b.x - 0.9 * sc, b.y - 6 * sc, 1.8 * sc, 12 * sc);
